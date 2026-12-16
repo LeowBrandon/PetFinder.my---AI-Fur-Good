@@ -1,0 +1,1 @@
+source[[:space:]]data/petfinder-ai-fur-good.zip.00[1-6] filter=lfs diff=lfs merge=lfs -text
