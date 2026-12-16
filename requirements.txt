@@ -1,0 +1,13 @@
+# Core runtime dependencies (lightweight, zero-GPU, zero-paid-API production stack)
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+pillow>=10.0.0
+python-multipart>=0.0.9
+
+# Optional Kaggle / Notebook ecosystem (auto-detected when running on Kaggle)
+# numpy>=1.26.0
+# pandas>=2.2.0
+# scikit-learn>=1.4.0
+# lightgbm>=4.3.0
+# matplotlib>=3.8.0
