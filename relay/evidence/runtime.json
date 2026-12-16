@@ -1,0 +1,12 @@
+{
+  "runtime": "v24.22.3",
+  "platform": "linux",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "parity_rows": 2684,
+  "max_error": 1.1102230246251565e-16,
+  "allocation_tests": 1728,
+  "batches": 30,
+  "p50_ms_per_row": 0.011503482488822665,
+  "p95_ms_per_row": 0.014395722056631921,
+  "profiles_per_second": 86930.19709219776
+}

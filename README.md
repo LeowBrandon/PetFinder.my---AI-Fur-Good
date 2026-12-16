@@ -1,226 +1,148 @@
-# PawPulse AI — Precision Micro-Sponsorship, Zero-GPU CV Photo Studio, Bilingual Adoption Builder & CSR Co-Matching Engine
-### Complete Dual-Deliverable Solution for **PetFinder.my — AI Fur Good** (Kaggle Research Hackathon · \$50,000 Prize Pool)
+# Care Relay · PetFinder.my AI Fur Good
 
-> **Built directly from the official PetFinder.my competition specifications ([`PetFinder.my - AI Fur Good (Overview).md`](PetFinder.my%20-%20AI%20Fur%20Good%20(Overview).md), [`PetFinder.my - AI Fur Good (Data).md`](PetFinder.my%20-%20AI%20Fur%20Good%20(Data).md)) and official source archive (`3,972` real Malaysian shelter profiles across `1,518` real `RescuerID`s, `307` official breeds, `15` official Malaysian states, and `1,732` real PetFinder.my shelter JPEGs).**  
-> **100% Purely Digital Fundraising · Zero Paid LLM/GPU APIs · Zero Live PetFinder.my Scraping · \$0.07 / 1,000 Active Users/Month**
+[**Try the fundraiser**](https://leowbrandon.github.io/PetFinder.my---AI-Fur-Good/) · [**Open Sponsor Desk**](relay/sponsor-desk.ipynb) · [Walkthrough video](relay/submission/walkthrough.mp4) · [Kaggle submission kit](relay/submission/) · [30-notebook comparison](relay/PEERS.md)
 
-![PawPulse AI Live Application — Priority Shelter Micro-Sponsorship Feed](screenshots/app_01_shelter_feed.png)
+Care Relay lets a donor cover several pets’ daily expenses with one simulated gift. An independent sponsor can also fund a fixed number of care grants across multiple rescuers. Both tools use recorded adoption outcomes to estimate which listings may wait over 30 days. The decision concerns **how to share a limited budget**. The model cannot infer medical urgency, verified costs or willingness to donate.
 
----
+![Care Relay gift planner with three rescue cases, an RM 60 gift and an RM 60 sponsor match](relay/evidence/gift.png)
 
-## Executive Summary, Dual Deliverables & Four-Track Award Strategy
+## What improved
 
-Per [`PetFinder.my - AI Fur Good (Overview).md`](PetFinder.my%20-%20AI%20Fur%20Good%20(Overview).md), teams are eligible for **both a Main Track award (\$35,000) and a Category Award (\$5,000 each)**. **PawPulse AI** is engineered end-to-end to contend simultaneously for **1st Place Main Track** and **all three \$5,000 Category Awards**:
+On 2,684 labeled profiles from 1,119 rescuers held out together, the browser model improved ROC AUC by **0.0690** and accuracy by **10.32 percentage points** over the prior repository model. With RM 2,000 in simulated equal grants, it reached **88 historical long stays** versus **67** for the prior model. This narrower priority also reduced the number of distinct rescuers reached from 93 to 83. None of these measurements establishes increased donations.
 
-| Award Track | Prize Pool | How PawPulse AI Delivers Industry-Leading Performance |
-|---|---:|---|
-| **Main Track (1st / 2nd / 3rd)** | **\$35,000** | 4 tightly integrated ML models trained & validated on **3,972 real official PetFinder.my profiles (`1,518` real `RescuerID`s)** and **1,732 real shelter JPEGs** (uncovering a **`56.7%` real-world photo blur rate**!), achieving **`0.8464` ROC-AUC** (+0.1117 over single GBDT), **`0.6140` QWK**, **`0.0223` ECE**, **`97.7%` Top-30% selective accuracy**, and **`+289.7%` fundraising lift (`RM 3,640 / 1k users`)**. |
-| **Budget Deployment Award** | **\$5,000** | **`$0.07 / 1,000 active users/month`** (`76.5 KB` exported JSON bundle at `0.37 ms` P50 CPU inference + `29.2 KB` / `~6.6 KB` gzipped 100% client-side browser JS widget at `$0.00` server compute — **607× cheaper** than Cloud LLM/Diffusion wrappers!). |
-| **Community Engagement Award** | **\$5,000** | Viral zero-GPU HTML5 Canvas **Digital Care Certificates** carrying `FUR-XXXXXX` community referral codes that unlock **+RM 10 Bonus Corporate CSR Matches** on verified friend sponsorships — strictly protected by real-time ML **Anti-Abuse & `dHash` Bot Defense** (`99.17%` legit pass rate, `100%` attack recall, `RM 43,165` CSR pool saved). |
-| **Premium Feature Award** | **\$5,000** | **PawScore Photo Studio + Rescue-Twin Matcher + Zero-LLM Bilingual (English + Bahasa Melayu) Adoption Page Builder & Listing Completeness Coach** (`$0.00` compute) that everyday pet owners & rescuers happily tip RM 5–15 to use. |
+| Deliverable | Who uses it | Decision and evidence |
+|---|---|---|
+| [Care Relay web app](relay/site/) | Donor or rescuer | Score a fresh listing locally, compare weighted and equal splits, simulate a capped match, inspect per-rescue receipts and costs |
+| [Sponsor Desk notebook](relay/sponsor-desk.ipynb) | Shelter analyst or sponsor | Train and validate the web model, compare a richer offline text ensemble, optimize an equal-grant round and export a shortlist |
+| [Previous PawPulse project](PAWPULSE.md) | Maintainers | Original app, training pipeline, model and notebook remain available. Its original README is archived with a benchmark qualification. |
 
-### Two Verified, Synchronized Deliverables in This Repository
-1. **Solution 1 — Production Digital Fundraising Platform & 2-Line PetFinder.my Edge Widget** ([`web_app/`](web_app/), [`ml_engine/`](ml_engine/), [`models/`](models/))
-   - FastAPI backend directly loading our Notebook's exported `76.5 KB` JSON weights ([`models/pawpulse_model_bundle.json`](models/pawpulse_model_bundle.json)) + SQLite HMAC-SHA256 simulated Malaysian **DuitNow QR / FPX / Touch 'n Go / Stripe MY** settlement ledger.
-   - 2-line drop-in embeddable widget ([`web_app/widget/pawpulse-widget.js`](web_app/widget/pawpulse-widget.js) + [`models/pawpulse_client_model.js`](models/pawpulse_client_model.js)) running on-device in the visitor's browser at **\$0.00 inference cost**.
-2. **Solution 2 — Reproducible, Executed Kaggle-Compliant Jupyter Notebook** ([`notebooks/petfinder_ai_fur_good_pawpulse_solution.ipynb`](notebooks/petfinder_ai_fur_good_pawpulse_solution.ipynb))
-   - Executed top-to-bottom across all 10 code cells with real `stdout` telemetry and **6 embedded 2x Retina PNG benchmark charts**.
-   - Auto-discovers `/kaggle/input/petfinder-ai-fur-good/` (`14,993` Adoption Prediction + `9,912` Pawpularity records) and `source data/petfinder-ai-fur-good.zip.001..006` (when Git LFS blobs are expanded locally), and runs reproducibly out-of-the-box on [`data/official_petfinder/`](data/official_petfinder/).
-   - Submission-ready **Kaggle Writeup (`<= 1,500 words`)** in [`docs/KAGGLE_WRITEUP.md`](docs/KAGGLE_WRITEUP.md) and **3-Minute Demo Video Script** in [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md).
+### Try a complete case
 
----
+1. Open [Add a rescue](https://leowbrandon.github.io/PetFinder.my---AI-Fur-Good/#intake). Use a fictional name, rescue and expense, enter a goal and age, and check the defaults under **Listing details**. The form accepts a new story and exposes coat, care, location, photo and fee inputs. Click **Estimate & add to gift**.
+2. Select the stay estimate on the new card. If the predicted probability is 40%, the more likely class is a shorter wait with 60% confidence. A near-50% estimate gives little basis for choosing between outcomes.
+3. On **Give**, include or exclude cases, change the amount, and compare **Care weighted** with **Equal**. A purple bar shows existing coverage and green shows the proposed combined contribution. Review exact amounts before confirmation.
+4. Confirm a simulated gift. Check the sponsor balance, care gaps and **Receipts**. Reset there or reload the page to clear the session. No account, real card, transfer or persistent balance exists.
+5. In the [Impact lab](https://leowbrandon.github.io/PetFinder.my---AI-Fur-Good/#lab), change donor conversion to stress-test the operating assumptions.
 
-## Official Source Data Provenance & Transparency Note on `/code` Comparison
+| Fresh intake | Explanation on a new case |
+|---|---|
+| ![Intake](relay/evidence/intake.png) | ![Milo estimate](relay/evidence/estimate.png) |
+| **Review** | **Receipt** |
+| ![Review by recipient](relay/evidence/review.png) | ![Receipt](relay/evidence/receipt.png) |
 
-- **Official Source Data Used:** Using the official repository files on `main` (`PetFinder.my - AI Fur Good (Overview).md`, `PetFinder.my - AI Fur Good (Data).md`, and `source data/`), [`scripts/extract_official_source_data.py`](scripts/extract_official_source_data.py) supports full Git LFS split-archive reassembly (`petfinder-ai-fur-good.zip.001`–`.006`) and `/kaggle/input/petfinder-ai-fur-good/` loading. In this isolated sandbox (where GitHub's external LFS blob host `github-cloud.githubusercontent.com` and `www.kaggle.com` are unreachable by DNS), we extracted directly from the repository's official archive commits:
-  - [`data/official_petfinder/BreedLabels.csv`](data/official_petfinder/BreedLabels.csv) — **All 307 official PetFinder.my breeds**
-  - [`data/official_petfinder/StateLabels.csv`](data/official_petfinder/StateLabels.csv) — **All 15 official Malaysian states** (exact StateIDs: Selangor `41326`, KL `41401`, Penang `41327`, Johor `41336`, Sarawak `41342`, Sabah `41345`, Kelantan `41367`, etc.)
-  - [`data/official_petfinder/ColorLabels.csv`](data/official_petfinder/ColorLabels.csv) — **All 7 official coat colors**
-  - [`data/official_petfinder/petfinder_real_profiles.csv`](data/official_petfinder/petfinder_real_profiles.csv) — **3,972 real official PetFinder.my rescue profiles** across **1,518 real Malaysian `RescuerID`s** (`2,100` dogs, `1,872` cats; median age `4 months`, `151` seniors `≥ 60m`, `152` injured/medical cases)
-  - [`data/official_petfinder/real_photo_cv_features.json`](data/official_petfinder/real_photo_cv_features.json) — **Real pixel-level CV diagnostics extracted from 1,732 official PetFinder.my shelter JPEGs** (`425` unique real `PetID`s matched 1:1; **empirical blur rate = `56.7%`**, proving why photo coaching is essential!)
-  - Paired with documented PetFinder.my-calibrated historical outcome & synthetic fundraising/security transaction logs as explicitly authorized by [`PetFinder.my - AI Fur Good (Data).md`](PetFinder.my%20-%20AI%20Fur%20Good%20(Data).md).
-- **Honest `/code` Benchmark Methodology:** Because `PetFinder.my — AI Fur Good` launched on December 15, 2026 and `kaggle.com` is unreachable from this sandbox, we never fabricate external notebook usernames or scores. Instead, we benchmark PawPulse AI head-to-head on identical **5-Fold `GroupKFold(RescuerID)`** splits against **all 6 canonical Kaggle `/code` & AI hackathon solution paradigms** (Static Button, Rule Heuristic, Linear, Random Forest, Single Uncalibrated GBDT, and Cloud LLM + Diffusion API Chain) and export [`benchmarks/kaggle_evaluation_summary.csv`](benchmarks/kaggle_evaluation_summary.csv) for instant side-by-side comparison against any future public `/code` entry.
+[Full mobile capture at 390 px](relay/evidence/mobile.png)
 
----
+## How the two decisions work
 
-## Why PawPulse AI Outperforms All Competing Paradigms & Typical `/code` Submissions
+### Donor shares
 
-### Head-to-Head 7-Paradigm Quantitative Benchmark (3,972 Real PetFinder.my Profiles · 1,518 Unique `RescuerID`s)
+The app assigns each selected, unfunded case weight 1 for equal sharing or 1 + predicted probability for care weighting. The ratio between any two weights is bounded by two. For each whole RM, [the allocator](relay/site/engine.js) chooses the smallest current contribution divided by weight, skips full goals and breaks ties by intake order. With enough ringgit each selected case receives at least one. Very small gifts can skip some cases. The review lists funded cases only.
 
-| Architecture / Competition Paradigm | ROC-AUC (Stall Risk) | PR-AUC | QWK (Speed 0–4) | Calibration ECE ↓ | Selective Acc @50% Conf | P50 Latency | Hosting + ML Cost / 1k Users | Expected Raised / 1k Users (OPE) | Net Compute Margin | Composite Rubric Index |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 1. Static "Donate Now" (No ML) | 0.4570 | 0.1899 | 0.0000 | — | 77.3% | 0.05 ms | \$0.05 | RM 934 | 99.98% | 60.9 / 100 |
-| 2. Rule-Based Heuristic Scorer | 0.7228 | 0.4849 | 0.3037 | 0.0540 | 89.7% | 0.08 ms | \$0.06 | RM 1,158 | 99.98% | 67.2 / 100 |
-| 3. Logistic / Ridge Linear Baseline | 0.7928 | 0.5598 | 0.5833 | 0.0366 | 92.8% | 0.12 ms | \$0.06 | RM 1,382 | 99.98% | 73.1 / 100 |
-| 4. Random Forest Baseline (Tabular) | 0.7372 | 0.5036 | 0.2725 | 0.0432 | 89.1% | 1.45 ms | \$0.12 | RM 1,513 | 99.97% | 70.4 / 100 |
-| 5. Single Uncalibrated GBDT *(Typical `/code`)* | 0.7347 | 0.4718 | 0.2930 | 0.0978 | 89.1% | 0.62 ms | \$0.14 | RM 2,300 | 99.97% | 75.2 / 100 |
-| 6. Cloud LLM + Diffusion API Chain *(Hackathon Trap)* | 0.7132 | 0.4309 | 0.5016 | 0.1081 | 88.3% | 1,850.00 ms | **\$42.50** | RM 2,484 | 92.38% | 59.1 / 100 |
-| **7. PawPulse AI Multimodal Stack + Edge (Ours)** | **0.8464** | **0.6430** | **0.6140** | **0.0223** | **95.3%** | **0.37 ms** | **\$0.07** | **RM 3,640** | **99.99%** | **93.2 / 100** |
+The gift must be RM 1–500, a whole number and within combined outstanding needs. The simulated match is the minimum of gift, remaining sponsor pool and remaining care gaps after the gift. A session starts with RM 300 for matching. The planner runs at most 800 unit assignments over at most 12 cases. It rejects invalid or duplicate names, blocks overspending and guards against reconfirming the same review. All changes live in browser memory. Anyone can reset or modify them.
 
-![Head-to-Head 7-Paradigm Competition Benchmark](screenshots/chart_01_model_comparison.png)
+### Sponsor grants
 
-### Seven Decisive Advantages Over Standard `/code` Solutions
+[Sponsor Desk](relay/README.md) asks a different question. How many cases with recorded long waits can a sponsor reach under a fixed budget and a per-rescuer ceiling? RM 2,000 covers 100 equal RM 20 slots. The algorithm ranks eligible profiles, keeps the highest two per rescuer and takes the top 100 left. Each listing gets at most one grant. This maximizes total predicted long stays under those exact constraints. A lower-ranked application from the same rescuer can always be replaced by a higher-ranked eligible one at identical cost. For unequal costs this argument would fail.
 
-1. **Massive Discrimination Lead Under Real `1,518`-Rescuer GroupKFold (+0.1117 ROC-AUC & +0.3210 QWK over Single GBDT)**  
-   On real PetFinder.my data with `1,518` heterogeneous Malaysian rescuers, naive single-task uncalibrated GBDT models overfit rescuer noise and achieve only `0.7347` ROC-AUC / `0.2930` QWK. PawPulse AI's leakage-free multimodal stack (`HistGBDT-Balanced` + `HistGBDT-Deep` + `L2-Logistic`, fusing 45 tabular, bilingual EN/BM NLP, and real pixel-CV signals) reaches **`0.8464` ROC-AUC**, **`0.6430` PR-AUC**, and **`0.6140` QWK** — outperforming every competing paradigm across every predictive metric.
-2. **Verified Confidence Score Calibration & Finite-Sample Split Conformal Guarantees**  
-   Out-of-fold **Platt + PAV Isotonic calibration** slashes ECE by **77.2%** vs Single GBDT (`0.0978 → 0.0223`) and **63.0%** vs our own uncalibrated stack (`0.0603 → 0.0223`), cutting Brier score to `0.1154`. **Split Conformal Prediction** delivers **`89.98%`** empirical coverage on stall-risk and **`91.62%`** on CV PawScore, while **Selective Prediction Accuracy climbs strictly monotonically** from `84.0%` (100%) to **`95.3%` (Top 50%)** and **`97.7%` (Top 30% confidence)**!
-3. **Real Pixel-Level CPU Computer Vision Validated on 1,732 Official Shelter JPEGs**  
-   Zero paid Vision APIs. Extracting 14 pixel features + 64-bit `dHash` across 1,732 real PetFinder.my shelter photos uncovered that **56.7% of real shelter listings suffer from low sharpness/blur**. Our nested-OOF stacked CV model achieves **`7.14` RMSE / `0.7126` R² / `0.844` Spearman ρ / `91.6%` conformal coverage** and separates sunlit portraits (`Kopi: 70.9 Grade A`, `Oyen: 62.2 Grade B`) from dim kennels (`Shadow: 47.0 Grade C`) and blurry shots (`44.2`) in `< 55 ms` on CPU.
-4. **Causal Fundraising Uplift & Doubly-Robust Off-Policy Evaluation (+289.7% Revenue Lift)**  
-   Evaluated on 10,000 logged sessions with known propensities, our T-Learner Uplift model achieves **`+0.5806` Qini Coefficient** and **`+RM 5.93/visitor` Uplift@Top20%**, lifting expected funds raised from **`RM 934 / 1k` (static button)** and **`RM 2,300 / 1k` (single GBDT)** to **`RM 3,640 / 1k` (`RM 3,574` / `98.19%` net reaching shelters after 1.8% DuitNow/FPX fees)**.
-5. **607× Cheaper & 5,000× Faster Than Cloud LLM + Diffusion API Wrappers (*Budget Deployment Award*)**  
-   Total hosting + compute is **`$0.07 / 1,000 active users/month`** (`RM 0.31`) versus **`$42.50 / 1k`** (`RM 189.13`) for Cloud LLM/Vision/Diffusion chains — powered by our **`76.5 KB`** JSON bundle (`0.37 ms` P50, `2,519 pred/s`) and **`29.2 KB`** (`~6.6 KB` gzipped) browser edge model running at **`$0.00`** server compute.
-6. **Zero-LLM Bilingual (EN/BM) Adoption Page Builder & Rescue-Twin Studio (*Premium Feature Award*)**  
-   Pet owners and rescuers get instant photo coaching, Top-3 visually matched long-stay rescue twins, a **Profile Completeness Score (0–100)**, and ready-to-paste **English + Bahasa Melayu adoption bios & WhatsApp share cards** generated at **`$0.00` LLM API cost**.
-7. **Bot-Protected Community Referral Streaks & Corporate CSR Defense (*Community Engagement Award*)**  
-   Supporters earn `+RM 10` bonus CSR matches when friends complete verified sponsorships using their `FUR-XXXXXX` certificate code, while our ML **Anti-Abuse Shield** + rate limiter + `dHash` tracker maintains a **`99.17%` legitimate donor pass rate** and blocks **`100%`** of click-farm, duplicate-spam, stealth-bot, and CSR-drain attacks (`RM 43,165` CSR pool protected in benchmark runs).
+| Selection rule | Historical long stays among 100 | Distinct rescuers |
+|---|---:|---:|
+| Random, mean of 100 seeded rounds | 48.71 | 88.33 |
+| Oldest first | 58 | 92 |
+| Previous PawPulse export | 67 | 93 |
+| Standardized logistic regression | 74 | 91 |
+| Sponsor Desk offline ensemble | 86 | 86 |
+| **Care Relay browser score** | **88** | **83** |
 
----
+The browser score gained 21 long-stay cases over PawPulse at identical cost. It also reached fewer rescuers. Change the cap to one in the notebook to prioritize breadth. The scoring comparison uses the same real outcome for every policy. Training data contains no verified payment log, so there is no causal revenue estimate.
 
-## Visual Evidence: Quantitative ML, Confidence & Intelligence Benchmarks
+![Executed grant comparisons and offline model audit](relay/evidence/sponsor.png)
 
-### 1. Confidence Score Calibration, Split Conformal Coverage & Selective Prediction
-![Confidence Score Calibration and Split Conformal Coverage](screenshots/chart_02_calibration_conformal.png)
+## Quality and confidence
 
-### 2. Out-of-Fold ROC Discrimination & Progressive Multimodal Ablation Study
-![ROC Discrimination and Multimodal Feature Ablation Study](screenshots/chart_03_ablation_and_roc.png)
+### Data and evaluation design
 
-| Progressive Ablation Stage (3,972 Real PetFinder.my Profiles) | ROC-AUC | Accuracy | Brier Score ↓ | Calibration ECE ↓ |
-|---|---:|---:|---:|---:|
-| Vision-Only (25 CV signals) | 0.7520 | 80.5% | 0.1403 | 0.0194 |
-| Tabular Metadata Only (No Text, No CV) | 0.7664 | 81.2% | 0.1432 | 0.0699 |
-| Tabular + Bilingual EN/BM NLP Text (Single Uncal. GBDT) | 0.7347 | 81.8% | 0.1504 | 0.0978 |
-| Full Multimodal Stack (Uncalibrated) | 0.8510 | 82.8% | 0.1200 | 0.0603 |
-| **Full Multimodal Stack + Platt-Isotonic + Conformal (Final)** | **0.8464** | **84.0%** | **0.1154** | **0.0223** |
+Source credit goes to Andy Koh, Addison Howard and Martyna Plomecka, [PetFinder.my – AI Fur Good](https://www.kaggle.com/competitions/petfinder-ai-fur-good), Kaggle 2026. The [competition data](https://www.kaggle.com/competitions/petfinder-ai-fur-good/data) include the earlier [Adoption Prediction](https://www.kaggle.com/competitions/petfinder-adoption-prediction) training CSV. The repository copy is in [six Git LFS parts](source%20data/). The notebook reads the 14,993 labeled rows, including 7,456 with AdoptionSpeed 3 or 4. It requires valid labels. It uses no live PetFinder.my requests, photo-quality targets, synthetic adoption labels or inferred donor histories.
 
-### 3. Causal Fundraising Qini Uplift & Operating Cost Pareto Frontier
-![Causal Fundraising Uplift and Operating Cost Pareto Frontier](screenshots/chart_04_uplift_and_economics.png)
+We group by RescuerID because shared listing style or repeated animals can leak across row splits. Seed 179593 reserves 1,119 of 5,595 rescuers for testing. A pilot fits 10,293 rows and tests a logistic calibration layer learned on 2,016 separate rows. The raw pilot and calibrated pilot have the same ordering. Calibration worsened test ECE from 0.0174 to 0.0344. The shipped model refits a single booster on all 12,309 development rows. Only the pilot uses the inner calibration partition separately.
 
-### 4. Animal-Welfare Subgroup Fairness Parity & Top Multimodal Drivers
-![Animal-Welfare Subgroup Fairness and Multimodal Feature Importance](screenshots/chart_05_fairness_and_features.png)
+We examined the primary split while developing alternative feature sets and the calibration strategy. Its results are exploratory. No evaluation labels enter model fitting, and the independent group checks refit from scratch within each fold. Reusing one dataset across checks cannot replace a future intake cohort. No profile timestamps establish that every field predates adoption.
 
-### 5. Real-Image Computer Vision PawScore Uplift, Anti-Abuse Defense & Efficiency Telemetry
-![Real-Image CV PawScore, Anti-Abuse Defense, and Efficiency Telemetry](screenshots/chart_06_vision_and_security.png)
+### Same test rows, same binary target
 
----
+| Model | ROC AUC ↑ | Average precision ↑ | Accuracy ↑ | Brier ↓ | ECE ↓ |
+|---|---:|---:|---:|---:|---:|
+| Frozen PawPulse | 0.6223 | 0.5891 | 54.17% | 0.3078 | 0.2558 |
+| Logistic, full browser features | 0.6302 | 0.6100 | 58.79% | 0.2366 | 0.0126 |
+| Booster, first ten fields | 0.6730 | 0.6591 | 62.11% | 0.2273 | 0.0263 |
+| PawFund logistic recipe | 0.6289 | 0.5969 | 59.28% | 0.2378 | 0.0309 |
+| PawFund boosted recipe | 0.6754 | 0.6497 | 63.30% | 0.2268 | 0.0135 |
+| **Care Relay** | **0.6913** | **0.6861** | **64.49%** | **0.2216** | **0.0181** |
+| **Sponsor Desk ensemble** | **0.6940** | **0.6777** | **65.13%** | **0.2214** | **0.0204** |
 
-## Visual Evidence: Live Production Web Application & Drop-In PetFinder.my Widget
+[Full browser and baseline results](relay/site/report.json) · [Sponsor results](relay/evidence/sponsor.json) · [Comparison harness](relay/compare.py)
 
-All screenshots below were captured live via Playwright headless Chrome against our running FastAPI server ([`web_app/server.py`](web_app/server.py)) exercising fresh JPEG uploads, fresh tabular profiles, simulated HMAC DuitNow QR checkout, Community Referral codes, Bilingual Adoption Page generation, and live bot-attack blocking.
+**Why the old headline differs.** At [670cf79](https://github.com/LeowBrandon/PetFinder.my---AI-Fur-Good/tree/670cf79), the [saved benchmark](benchmarks/benchmark_results.json) references a 3,972-profile file without AdoptionSpeed. The [loader](ml_engine/dataset.py) generates outcomes for unlabeled rows. Its original 0.8464 AUC answers a different question. We instead load the frozen PawPulse bundle and call its existing urgency predictor on each identical held-out CSV record with the label removed. Its optional visual and shelter fields take the engine defaults. Neither its source PetIDs nor its rescuers overlap the labeled data. This measures transfer of the shipped model to fresh tabular inputs. It does not isolate architecture from training data or compare every earlier feature.
 
-### 1. Simulated DuitNow QR Checkout, Community Share Code & Zero-GPU Canvas Certificate
-![Simulated DuitNow Checkout and Digital Care Certificate](screenshots/app_02_checkout_certificate.png)
+**Why the new model helps.** Thirty inputs include basic care indicators, listing counts, fee, breed grouping, location and description statistics. Boosting can model nonlinear interactions missed by a linear fit. The ten-field ablation loses 0.0183 AUC versus the full browser model. This measures the combined feature block, without claiming that changing a field causes adoptions. The offline challenger blends the booster with sparse text and categorical logistic regression. Its slight primary AUC lead has a paired 95% cluster interval spanning zero, roughly −0.0069 to +0.0127. For the app, the smaller model also retained higher average precision.
 
-### 2. PawScore Photo Studio & Rescue-Twin Matcher (Fresh JPEG Upload)
-![PawScore Photo Studio and Rescue-Twin Matcher](screenshots/app_03_photo_studio_twins.png)
+**How reliable are the scores?** Across 500 paired rescuer bootstrap draws the browser AUC interval is 0.6623–0.7247. The difference from PawPulse is +0.0461 to +0.0953. These intervals condition on fitted models. Mean predicted-class confidence is 64.00%. Accuracy on the most confident half is 71.54%. Brier is mean squared probability error. ECE weights the gaps between predicted and observed rates in ten equal-width bins. The lower ECE of the logistic and PawFund models is a real tradeoff.
 
-### 3. New Shelter Listing Care & Urgency Estimator (Fresh Bilingual Input)
-![New Shelter Listing Urgency Estimator](screenshots/app_04_listing_estimator.png)
+**Where it fails.** At 0.5, Care Relay records 974 true negatives, 404 false positives, 549 false negatives and 757 true positives. Recall is 58.0% overall, 48.1% under one year and 81.2% at or above one year. The no-photo slice contains only 65 listings. Never let a short predicted stay override a veterinary emergency. The product limits weighting, allows equal shares and shows all selected cases. Before deployment, audit exposure and calibration by region, language, age, species and resource access.
 
-### 4. Zero-LLM Bilingual (English + Bahasa Melayu) Adoption Page Builder (*Premium Feature Award*)
-![Zero-LLM Bilingual Adoption Page Builder](screenshots/app_04b_adoption_page_builder.png)
+![Executed notebook metrics and calibration diagrams](relay/evidence/confidence.png)
 
-### 5. Drop-In 2-Line PetFinder.my Client-Side Edge Widget (`$0.00` Inference Cost · *Budget Deployment Award*)
-![Drop-In PetFinder.my Client-Side Edge Widget](screenshots/app_05_embeddable_widget.png)
+## What the Kaggle comparisons support
 
-### 6. Interactive Unit Economics Scale Simulator, Live ML Bot-Block Shield & Benchmarks
-![Unit Economics Calculator, Live Anti-Abuse Shield, and Benchmarks](screenshots/app_06_economics_and_shield.png)
+The [comparison register](relay/PEERS.md) identifies all 30 public notebooks returned in the reviewed Code snapshot, by version. Their tasks include 100-day classifications, ordinal prediction, image retrieval and donor simulations. The competition uses a judged product rubric. There is no common ranking of accuracy, efficiency and fundraising outcomes.
 
-### 7. Mobile-First Responsive Experience (390×844 Viewport — 78% Malaysian Mobile Traffic)
-<p align="center">
-  <img src="screenshots/app_07_mobile_responsive.png" alt="PawPulse AI Mobile Responsive View" width="340" />
-</p>
+* On identical grouped rows, both new models beat our reconstruction of PawFund's logistic and histogram boosting recipes on AUC, accuracy and Brier. The boosted recipe has better ECE.
+* On the Micro-Sponsor permutation, the notebook ensemble achieved **0.7034 AUC** and **0.2180 Brier** versus the author's published blended result of 0.6999 and 0.2224. The browser refit reached 0.6905 AUC. These are descriptive comparisons with public outputs.
+* Under five-fold StratifiedGroupKFold, the ensemble averaged 0.6954 AUC versus FurGood ML's published 0.6903. Differences of this size need replication. We did not run competitors' applications, measure their costs on identical hardware or test their donations.
 
----
+## Performance and cost
 
-## System Architecture
+![Live Impact lab showing historical and simulated metrics](relay/evidence/lab.png)
 
-```mermaid
-flowchart LR
-    S["Official PetFinder.my Source Data<br/>(3,972 Real Profiles · 1,732 JPEGs · /kaggle/input)"] --> A["Kaggle Notebook & 5-Fold GroupKFold Pipeline<br/>(1,518 Unique Real RescuerIDs)"]
-    A -->|"Exports 76.5 KB JSON"| B["models/pawpulse_model_bundle.json"]
-    A -->|"Exports 29.2 KB JS"| C["models/pawpulse_client_model.js"]
-    B --> D["FastAPI Production Server<br/>(web_app/server.py)"]
-    D --> E["Real CPU Pixel CV + 64-bit dHash<br/>+ Zero-LLM EN/BM Page Builder"]
-    D --> F["ML Anti-Abuse & CSR Shield<br/>(Rate Limit + Bot Gate)"]
-    D --> G["Simulated DuitNow / FPX<br/>HMAC-SHA256 SQLite Ledger + FUR Referrals"]
-    C --> H["2-Line PetFinder.my Widget<br/>(100% Browser Edge · $0 Compute)"]
-    D --> I["PawPulse AI Web Platform<br/>(Feed · Photo Studio · Builder · Canvas Cert)"]
-```
+The static app runs 115 shallow numeric trees with a single JSON artifact, 54,915 bytes raw or 20,694 bytes under local gzip compression. Its SHA-256 starts with `4a0df8dc6cc44531`. The exported probabilities matched scikit-learn and JavaScript within 1e-12 for every held-out feature vector. A separate fixture exercises text and Unicode feature conversion.
 
----
+On Node 24.22.3, Linux, Intel Xeon Platinum 8573C, 30 timed batches after five warm-ups yielded **0.0115 ms median** and **0.0144 ms p95** per profile using batch-average times. That is about 86,930 scores/s at the median. This is a scoring microbenchmark on prepared rows, excluding network, form processing, rendering and cold start. It is not a mobile response-time guarantee. The legacy app also has a client export. We make no claim about its latency based on these timings.
 
-## Repository Structure
+![Runtime evidence and parity tests](relay/evidence/performance.png)
 
-```text
-PetFinder.my---AI-Fur-Good/
-├── README.md                                            # Full evidence report, benchmarks, and 14 screenshots/charts
-├── PetFinder.my - AI Fur Good (Overview).md             # Official competition overview, rubric, and 4 award tracks
-├── PetFinder.my - AI Fur Good (Data).md                 # Official dataset description & synthetic/no-scraping rules
-├── source data/petfinder-ai-fur-good.zip.001..006       # Official Git LFS split archive (auto-reassembled if pulled)
-├── data/official_petfinder/                             # Extracted official lookups (307 breeds, 15 states), 3,972 real profiles & real JPEG CV cache
-├── requirements.txt                                     # Lightweight zero-GPU runtime dependencies
-├── Dockerfile                                           # 1-command production container
-├── ml_engine/
-│   ├── dataset.py                                       # Tiered official loader (/kaggle/input -> official extract -> fallback)
-│   ├── features.py                                      # 45 tabular/EN-BM NLP/CV features + real Pillow extractor + dHash
-│   ├── fast_ml.py                                       # Zero-dep HistGBDT, RegularizedLinear, BaggedForest, Platt-Isotonic PAV
-│   ├── metrics.py                                       # QWK, ROC/PR-AUC, ECE/MCE, Conformal, Selective Curve, Qini OPE, Fairness
-│   ├── train_and_benchmark.py                           # Reproducible 5-Fold GroupKFold trainer, 7-paradigm benchmark & exporter
-│   └── inference.py                                     # Sub-ms inference engine + Zero-LLM Bilingual Adoption Page Builder
-├── models/
-│   ├── pawpulse_model_bundle.json                       # Exported 76.5 KB multimodal + vision + uplift + security bundle
-│   └── pawpulse_client_model.js                         # Exported 29.2 KB client-side browser inference bundle ($0 compute)
-├── benchmarks/
-│   ├── benchmark_results.json                           # Complete verified official-data metrics JSON
-│   └── kaggle_evaluation_summary.csv                    # Clean CSV summary of 7-paradigm benchmark
-├── web_app/
-│   ├── server.py                                        # FastAPI backend + simulated DuitNow/FPX HMAC ledger + FUR referrals + Builder API
-│   ├── static/                                          # Editorial UI (index.html, styles.css, app.js, shelter portraits)
-│   └── widget/pawpulse-widget.js                        # 2-line drop-in PetFinder.my embeddable edge widget
-├── notebooks/
-│   ├── petfinder_ai_fur_good_pawpulse_solution.ipynb    # Executed Kaggle-ready Jupyter Notebook with embedded PNG charts
-│   └── build_and_execute_notebook.py                    # End-to-end notebook generator & verifier
-├── scripts/
-│   ├── extract_official_source_data.py                  # Full LFS split-zip & repo official data extractor
-│   ├── generate_benchmark_charts.py                     # 2x Retina SVG+Chrome chart renderer
-│   └── capture_app_screenshots.py                       # Live Playwright end-to-end UI screenshot verifier
-├── tests/
-│   └── test_end_to_end.py                               # 8 live HTTP + multipart CV + bot-block + referral + Node.js edge tests
-├── docs/
-│   ├── KAGGLE_WRITEUP.md                                # Submission-ready Kaggle Writeup (strictly <= 1,500 words)
-│   └── DEMO_VIDEO_SCRIPT.md                             # 3-minute YouTube walkthrough script & storyboard
-└── screenshots/                                         # 8 live app screenshots + 6 benchmark charts
-```
+For 1,000 monthly users, RM 50 per gift, 3% processing, RM 20 hosting and monitoring allowance, RM 0 metered inference and no sponsor income, the monthly scenario is as follows.
 
----
+| Conversion | Gifts | Gross | After processing and hosting |
+|---|---:|---:|---:|
+| 0% | 0 | RM 0 | −RM 20 |
+| 1% | 10 | RM 500 | RM 465 |
+| 3% | 30 | RM 1,500 | RM 1,435 |
+| 5% | 50 | RM 2,500 | RM 2,405 |
 
-## Quickstart: Run Locally, Reproduce Benchmarks & Verify All 8 Tests
+The demonstration uses free GitHub Pages hosting. The reserve is a planning assumption. These scenarios exclude labor, refunds, regulatory compliance, fixed payment fees and production settlement services. Actual rates require a local provider quote. A real deployment needs a payment-capable host, verified beneficiaries, prefunded matching, signed webhooks, transactional reservations, rate limits, duplicate checks and an auditable payout ledger. The browser must never authorize payouts. The [Writeup](relay/submission/WRITEUP.md) describes the proposed flow and a randomized pilot measuring net settled RM per eligible visitor.
+
+## Reproduce
+
+The [static site](relay/site/) is self-contained. No dataset or Python ML dependencies are needed for the demo. Skip large files when cloning for web work.
 
 ```bash
-# 1. Install lightweight zero-GPU dependencies
-pip install -r requirements.txt
-
-# 2. Launch the live web app + 2-line PetFinder.my edge widget
-uvicorn web_app.server:app --host 0.0.0.0 --port 8000
-
-# 3. Reproduce official-data extraction, 5-Fold GroupKFold training, charts & Kaggle notebook
-python3 scripts/extract_official_source_data.py
-python3 -m ml_engine.train_and_benchmark
-python3 scripts/generate_benchmark_charts.py
-python3 notebooks/build_and_execute_notebook.py
-
-# 4. Run full 8-test live HTTP + Node.js client-side edge verification suite
-python3 -m unittest discover -s tests -v
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/LeowBrandon/PetFinder.my---AI-Fur-Good.git
+cd PetFinder.my---AI-Fur-Good
+python -m http.server 3100 --bind 127.0.0.1 --directory relay/site
 ```
 
----
+Visit http://127.0.0.1:3100/. For training, use Python 3.12, Node 24 and the [notebook guide](relay/README.md). Run from repository root in another terminal.
 
-## Kaggle Submission Checklist (`PetFinder.my — AI Fur Good`)
+```bash
+python -m pip install -r relay/requirements.txt
+git lfs pull --include="source data/*"
+OMP_NUM_THREADS=1 python -m relay.compare
+node relay/test.js
+OMP_NUM_THREADS=1 python relay/build_notebook.py
+python relay/capture.py
+python relay/proof.py
+python relay/walkthrough.py
+```
 
-- [x] **Working Digital Fundraising System**: Live FastAPI platform + 2-line drop-in PetFinder.my client-side widget tested on fresh photo uploads, fresh bilingual shelter profiles, and malformed edge cases.
-- [x] **Public Kaggle Notebook**: [`notebooks/petfinder_ai_fur_good_pawpulse_solution.ipynb`](notebooks/petfinder_ai_fur_good_pawpulse_solution.ipynb) runs end-to-end with fixed seeds, auto-discovers `/kaggle/input/petfinder-ai-fur-good/`, validates on 3,972 real official PetFinder.my profiles (`1,518` real `RescuerID`s), and exports the exact weights used in production.
-- [x] **Purely Digital Fundraising, Zero Live Scraping, Zero Secrets**: 100% verified compliant with `Overview.md` and `Data.md`.
-- [x] **All Four Award Tracks Targeted**: Main Track (\$35k) + Budget Deployment (\$5k) + Community Engagement (\$5k) + Premium Feature (\$5k).
-- [x] **Kaggle Writeup (`<= 1,500 words`) & 3-Minute Demo Script**: Ready in [`docs/KAGGLE_WRITEUP.md`](docs/KAGGLE_WRITEUP.md) and [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md).
+Alternatively set `ADOPTION_CSV` to the official extracted adoption train/train.csv in place of pulling the LFS parts. The study never extracts the photo collection. Browser screenshots require local Chromium at /usr/bin/chromium. The video builder also needs FFmpeg with libx264. The tests cover 1,728 allocation cases, the parity set, intake, selection, checkout, receipt, reset, lab and mobile rendering. Timing fields change between runs. Source assets are the earlier repository's three demo portraits and [DM Sans under the OFL](relay/site/OFL.txt).
+
+The dedicated `gh-pages` branch contains only the contents of `relay/site`. Updating main alone does not redeploy it. See [deployment and submission instructions](relay/README.md). The [731-word Writeup draft](relay/submission/WRITEUP.md), [cover](relay/submission/cover.png), [screenshots](relay/evidence/) and [90-second captioned MP4](relay/submission/walkthrough.mp4) are ready for review. **GitHub publication does not submit the Kaggle entry.**
