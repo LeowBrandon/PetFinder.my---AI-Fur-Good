@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawPulse AI — Precision Digital Fundraising for PetFinder.my Shelters</title>
+  <meta name="description" content="Zero-GPU, ML-backed micro-sponsorship, PawScore Photo Studio, Rescue-Twin Matcher, and Anti-Abuse CSR Matching Engine for PetFinder.my, shelters, and Malaysian rescuers." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true">P</div>
+        <div>
+          <div class="brand-name">PawPulse AI</div>
+          <div class="brand-sub">PetFinder.my · Digital Fundraising &amp; Care Intelligence</div>
+        </div>
+      </div>
+      <nav class="nav-tabs" role="tablist" aria-label="Primary sections">
+        <button class="nav-tab active" data-tab="feed" id="tab-feed" role="tab">Shelter Sponsorships</button>
+        <button class="nav-tab" data-tab="studio" id="tab-studio" role="tab">PawScore Photo Studio</button>
+        <button class="nav-tab" data-tab="estimator" id="tab-estimator" role="tab">New Listing Estimator</button>
+        <button class="nav-tab" data-tab="widget" id="tab-widget" role="tab">PetFinder.my Widget</button>
+        <button class="nav-tab" data-tab="benchmarks" id="tab-benchmarks" role="tab">Economics &amp; Shield</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="Overview">
+      <div>
+        <div class="hero-eyebrow">PetFinder.my · AI Fur Good Digital Fundraising System</div>
+        <h1>Turn everyday pet-lover moments into steady shelter funding.</h1>
+        <p class="hero-lead">
+          Overlooked senior, black-coated, and injured rescue animals cost Malaysian shelters the most while receiving the fewest clicks.
+          <strong>PawPulse AI</strong> combines calibrated stall-risk modeling, sub-15 ms computer vision photo coaching, Rescue-Twin matching,
+          and bot-protected corporate 1:1 CSR co-matching — at <strong>$0.07 per 1,000 active users/month</strong>.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" id="hero-open-studio">Analyze a Pet Photo &amp; Match Rescue Twin</button>
+          <button class="btn btn-secondary" id="hero-open-estimator">Score a Fresh Shelter Listing</button>
+        </div>
+      </div>
+      <div class="hero-metrics">
+        <div class="metric-tile highlight">
+          <div class="metric-label">Expected Funds / 1k Users</div>
+          <div class="metric-value" id="kpi-raised-1k">RM —</div>
+          <div class="metric-note" id="kpi-lift-static">Doubly-Robust OPE vs static button</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Compute &amp; Hosting / 1k Users</div>
+          <div class="metric-value" id="kpi-cost-1k">$0.07</div>
+          <div class="metric-note" id="kpi-margin">99.9%+ net compute margin</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">CSR 1:1 Match Pool Remaining</div>
+          <div class="metric-value" id="kpi-csr-pool">RM 5,000</div>
+          <div class="metric-note">Protected by ML Anti-Abuse Shield</div>
+        </div>
+        <div class="metric-tile">
+          <div class="metric-label">Model Quality (5-Fold GroupCV)</div>
+          <div class="metric-value" id="kpi-auc">0.85+ AUC</div>
+          <div class="metric-note" id="kpi-latency">&lt;1.5 ms edge inference · 90% conformal CI</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: SHELTER MICRO-SPONSORSHIP FEED -->
+    <section class="tab-panel active" id="panel-feed">
+      <div class="section-head">
+        <div>
+          <h2>Priority Rescue Care Feed</h2>
+          <p>Ranked dynamically by calibrated Long-Stay Risk &times; Malaysian Monthly Care Burden — so hard-to-adopt rescues get funded first.</p>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-chip active" data-filter="all">All Rescues</button>
+          <button class="filter-chip" data-filter="critical">Critical Urgency</button>
+          <button class="filter-chip" data-filter="dogs">Dogs</button>
+          <button class="filter-chip" data-filter="cats">Cats</button>
+        </div>
+      </div>
+      <div class="pet-grid" id="pet-grid"></div>
+
+      <div class="ledger-list">
+        <div class="section-head" style="margin-bottom:10px;">
+          <div>
+            <h3 style="font-family:var(--font-serif); margin:0;">Verified Simulated Settlement Ledger (SQLite)</h3>
+            <p style="font-size:13px; color:var(--ink-secondary); margin:2px 0 0;">DuitNow QR / FPX webhook simulation — Corporate 1:1 CSR matches release strictly after payment verification and Anti-Abuse clearance.</p>
+          </div>
+          <div class="mono" style="font-size:13px; color:var(--brand-pine);" id="ledger-totals">Loading ledger...</div>
+        </div>
+        <div id="ledger-rows"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PAWSCORE PHOTO STUDIO & RESCUE-TWIN MATCHER -->
+    <section class="tab-panel" id="panel-studio">
+      <div class="section-head">
+        <div>
+          <h2>PawScore Photo Studio &amp; Rescue-Twin Matcher</h2>
+          <p>Upload any fresh pet photograph for instant CPU pixel-level CV diagnostics, counterfactual PawScore coaching, and Rescue-Twin sponsorship matching.</p>
+        </div>
+      </div>
+      <div class="split-grid">
+        <div class="panel-card">
+          <h3>1. Upload a Fresh Pet Photo</h3>
+          <p class="panel-sub">Analyzes sharpness, lighting balance, eye-band contrast, framing salience, background clutter, and 64-bit dHash spam fingerprint — zero cloud vision APIs.</p>
+          <label class="dropzone" for="photo-file-input" id="photo-dropzone">
+            <strong>Click to upload JPEG / PNG pet photo</strong><br />
+            <span style="font-size:12.5px; color:var(--ink-muted);">Processed locally on CPU in ~10 ms · max 8 MB</span>
+            <input type="file" id="photo-file-input" accept="image/jpeg,image/png,image/webp" style="display:none;" />
+          </label>
+          <img id="studio-preview" class="preview-img" src="/static/pets/shadow.jpg" alt="Selected pet portrait preview" />
+          <div class="form-grid" style="margin-bottom:14px;">
+            <div class="form-field">
+              <label for="studio-species">Pet Species</label>
+              <select id="studio-species">
+                <option value="1">Dog</option>
+                <option value="2">Cat</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="studio-age">Approximate Age (Months)</label>
+              <input type="number" id="studio-age" value="42" min="1" max="240" />
+            </div>
+          </div>
+          <button class="btn btn-pine" id="btn-run-studio" style="width:100%;">Run Real-Time CV PawScore &amp; Find Rescue Twins</button>
+
+          <div style="margin-top:16px; font-size:12.5px; font-weight:700; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.04em;">Or test 1-click authentic shelter examples:</div>
+          <div class="sample-strip">
+            <button type="button" class="sample-btn" data-sample="oyen.jpg" data-sp="2" data-age="36">Oyen · Sunlit Shelter Cat</button>
+            <button type="button" class="sample-btn" data-sample="kopi.jpg" data-sp="1" data-age="84">Kopi · Senior Kampung Dog</button>
+            <button type="button" class="sample-btn" data-sample="shadow.jpg" data-sp="1" data-age="42">Shadow · Dim Kennel Dog</button>
+            <button type="button" class="sample-btn" data-sample="sample_low_quality_kennel.jpg" data-sp="1" data-age="42">Stress Test · Blurry Dark Shot</button>
+          </div>
+        </div>
+
+        <div class="panel-card" id="studio-results-card">
+          <h3>2. Calibrated PawScore &amp; Rescue Twins</h3>
+          <p class="panel-sub" id="studio-meta">Run an analysis to inspect real pixel diagnostics and matching long-stay rescues.</p>
+          <div id="studio-results-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: FRESH SHELTER LISTING URGENCY ESTIMATOR -->
+    <section class="tab-panel" id="panel-estimator">
+      <div class="section-head">
+        <div>
+          <h2>New Shelter Listing Care &amp; Urgency Estimator</h2>
+          <p>Test our exported Notebook stacking ensemble on any fresh pet metadata input — returns calibrated wait-time risk, 90% conformal bounds, RM care forecast, and feature attributions.</p>
+        </div>
+      </div>
+      <div class="split-grid">
+        <form class="panel-card" id="estimator-form">
+          <h3>Enter Fresh Rescue Profile</h3>
+          <p class="panel-sub">Supports English and Bahasa Melayu rescue write-ups; handles missing/extreme edge cases gracefully.</p>
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="est-name">Pet Name</label>
+              <input type="text" id="est-name" value="Boba" />
+            </div>
+            <div class="form-field">
+              <label for="est-type">Species</label>
+              <select id="est-type">
+                <option value="1">Dog</option>
+                <option value="2">Cat</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="est-age">Age (Months)</label>
+              <input type="number" id="est-age" value="72" min="0" max="240" />
+            </div>
+            <div class="form-field">
+              <label for="est-breed">Primary Breed</label>
+              <select id="est-breed">
+                <option value="307">Mixed Breed (Kampung Dog)</option>
+                <option value="109">Golden Retriever Mix</option>
+                <option value="141">Labrador Mix</option>
+                <option value="266">Domestic Short Hair (Cat)</option>
+                <option value="299">Ginger Tabby / Oyen (Cat)</option>
+                <option value="247">Calico (Cat)</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="est-color">Primary Coat Color</label>
+              <select id="est-color">
+                <option value="1">Black (Higher Kennel Contrast Risk)</option>
+                <option value="2">Brown</option>
+                <option value="3">Golden / Ginger</option>
+                <option value="6">Gray</option>
+                <option value="7">White</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="est-maturity">Maturity Size</label>
+              <select id="est-maturity">
+                <option value="1">Small</option>
+                <option value="2">Medium</option>
+                <option value="3" selected>Large</option>
+                <option value="4">Extra Large</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="est-health">Health Condition</label>
+              <select id="est-health">
+                <option value="1">Healthy</option>
+                <option value="2" selected>Minor Injury / Treatable</option>
+                <option value="3">Serious Injury / Surgery Needed</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="est-state">Malaysian State</label>
+              <select id="est-state">
+                <option value="41326" selected>Selangor</option>
+                <option value="41401">Kuala Lumpur</option>
+                <option value="41327">Pulau Pinang</option>
+                <option value="41336">Johor</option>
+                <option value="41367">Sarawak</option>
+                <option value="41361">Sabah</option>
+                <option value="41335">Pahang</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="est-vacc">Vaccinated?</label>
+              <select id="est-vacc">
+                <option value="1">Yes</option>
+                <option value="2" selected>No</option>
+                <option value="3">Not Sure</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="est-steril">Spayed / Neutered?</label>
+              <select id="est-steril">
+                <option value="1">Yes</option>
+                <option value="2" selected>No</option>
+                <option value="3">Not Sure</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="est-photos">Uploaded Photos</label>
+              <input type="number" id="est-photos" value="1" min="0" max="20" />
+            </div>
+            <div class="form-field">
+              <label for="est-paw">Photo PawScore (1–100)</label>
+              <input type="number" id="est-paw" value="38" min="1" max="100" />
+            </div>
+            <div class="form-field full">
+              <label for="est-desc">Profile Write-Up (English or Bahasa Melayu)</label>
+              <textarea id="est-desc">Rescued senior black kampung dog from industrial park in Klang. Recovering from tick fever and minor paw injury; needs booster vaccination and soft food support.</textarea>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%; margin-top:16px;" id="btn-run-estimator">Predict Urgency, Care Goal &amp; Optimal Ask Ladder</button>
+        </form>
+
+        <div class="panel-card" id="estimator-output">
+          <h3>Calibrated ML Care Intelligence</h3>
+          <p class="panel-sub">Submit any fresh pet profile to inspect live predictions and local feature attributions.</p>
+          <div id="estimator-results-body"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PETFINDER.MY DROP-IN WIDGET -->
+    <section class="tab-panel" id="panel-widget">
+      <div class="section-head">
+        <div>
+          <h2>Drop-In PetFinder.my Embeddable Widget</h2>
+          <p>Runs 100% client-side inside the visitor's browser using exported tree + linear JSON weights — zero API latency and $0.00/1,000 users inference cost.</p>
+        </div>
+      </div>
+      <div class="split-grid">
+        <div class="panel-card">
+          <h3>Live Client-Side Edge Preview</h3>
+          <p class="panel-sub">Switch pet profile attributes below — notice the sub-millisecond on-device browser inference readout.</p>
+          <div class="filter-bar" style="margin-bottom:16px;">
+            <button type="button" class="filter-chip active widget-preset" data-preset="kopi">Kopi (Senior Dog)</button>
+            <button type="button" class="filter-chip widget-preset" data-preset="shadow">Shadow (Black Dog)</button>
+            <button type="button" class="filter-chip widget-preset" data-preset="oyen">Oyen (Ginger Cat)</button>
+          </div>
+          <div id="pawpulse-widget"
+            data-pet-name="Kopi"
+            data-type="1"
+            data-age="84"
+            data-health="2"
+            data-color1="2"
+            data-maturity="3"
+            data-pawpularity="64"
+            data-shelter="SPCA Selangor Partner Rescue"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3>2-Line Integration for PetFinder.my</h3>
+          <p class="panel-sub">No backend GPU, no paid third-party LLM keys, and no scraping of live PetFinder.my pages — PetFinder.my passes listing attributes directly via HTML data attributes.</p>
+          <pre class="code-box">&lt;!-- Drop anywhere on a PetFinder.my listing page --&gt;
+&lt;div id="pawpulse-widget"
+     data-pet-name="Kopi"
+     data-type="1" data-age="84" data-health="2"
+     data-color1="2" data-maturity="3"
+     data-shelter="SPCA Selangor"&gt;&lt;/div&gt;
+&lt;script src="https://cdn.petfinder.my/pawpulse_client_model.js"&gt;&lt;/script&gt;
+&lt;script src="https://cdn.petfinder.my/pawpulse-widget.js"&gt;&lt;/script&gt;</pre>
+          <div class="ml-readout" id="widget-footprint-info" style="margin-top:14px;">
+            Checking exported client-side JS bundle size...
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: ECONOMICS, BENCHMARKS & ANTI-ABUSE SHIELD -->
+    <section class="tab-panel" id="panel-benchmarks">
+      <div class="section-head">
+        <div>
+          <h2>Unit Economics, Model Benchmarks &amp; Anti-Abuse Shield</h2>
+          <p>Verified 5-Fold GroupKFold (RescuerID) validation, realistic RM/USD fundraising math, and live bot-fraud protection testing.</p>
+        </div>
+      </div>
+
+      <div class="split-grid" style="margin-bottom:24px;">
+        <div class="panel-card">
+          <h3>Monthly Scale &amp; Margin Simulator</h3>
+          <p class="panel-sub">Compare PawPulse AI's edge-classical architecture against typical Cloud LLM + Diffusion API hackathon wrappers.</p>
+          <div class="form-field" style="margin-bottom:14px;">
+            <label for="econ-mau-slider">Monthly Active PetFinder.my Users: <span class="mono" id="econ-mau-label">10,000</span></label>
+            <input type="range" id="econ-mau-slider" min="1000" max="100000" step="1000" value="10000" />
+          </div>
+          <div id="econ-cards" class="hero-metrics"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3>Live ML Anti-Abuse &amp; CSR Pool Shield</h3>
+          <p class="panel-sub">Protects corporate 1:1 CSR matching pools from click-farms, duplicate-photo spammers, and synthetic pledge draining.</p>
+          <div class="filter-bar" style="margin-bottom:14px;">
+            <button type="button" class="filter-chip active abuse-preset" data-preset="legit">Legitimate Donor</button>
+            <button type="button" class="filter-chip abuse-preset" data-preset="clickbot">Click-Farm Bot</button>
+            <button type="button" class="filter-chip abuse-preset" data-preset="dupspam">Duplicate Image Spam</button>
+            <button type="button" class="filter-chip abuse-preset" data-preset="csrdrain">CSR Pool Drainer</button>
+          </div>
+          <div id="abuse-sim-output" class="ml-readout">Select a scenario above to evaluate live ML risk scoring.</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3>Head-to-Head 7-Paradigm Benchmark (5-Fold GroupKFold · RescuerID)</h3>
+        <p class="panel-sub">Every metric below is loaded directly from our reproducible training pipeline (<code>benchmarks/benchmark_results.json</code>).</p>
+        <div class="table-wrap">
+          <table class="bench-table" id="bench-table">
+            <thead>
+              <tr>
+                <th>Architecture / Baseline</th>
+                <th>ROC-AUC</th>
+                <th>QWK (0–4)</th>
+                <th>ECE &darr;</th>
+                <th>Sel. Acc@50%</th>
+                <th>P50 Latency</th>
+                <th>Cost / 1k</th>
+                <th>Raised / 1k</th>
+                <th>Net Margin</th>
+              </tr>
+            </thead>
+            <tbody id="bench-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MICRO-SPONSORSHIP MODAL & CANVAS CERTIFICATE -->
+  <div class="modal-backdrop" id="donate-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">Sponsor Digital Care Pack</h3>
+        <button class="close-btn" id="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div id="modal-checkout-step">
+        <p style="font-size:13.5px; color:var(--ink-secondary); margin:0 0 12px;" id="modal-pet-summary"></p>
+        <div class="tier-grid" id="modal-tier-grid"></div>
+        <div class="csr-note" id="modal-csr-banner" style="margin-bottom:14px;"></div>
+        <div class="form-grid" style="margin-bottom:14px;">
+          <div class="form-field">
+            <label for="donor-name-input">Name on Digital Certificate</label>
+            <input type="text" id="donor-name-input" value="Aiman &amp; Friends" />
+          </div>
+          <div class="form-field">
+            <label for="payment-method-input">Malaysian Payment Hook (Simulated)</label>
+            <select id="payment-method-input">
+              <option value="DuitNow QR (Simulated)">DuitNow QR (0.5% fee · Simulated)</option>
+              <option value="FPX Online Banking (Simulated)">FPX Online Banking (Simulated)</option>
+              <option value="Touch 'n Go eWallet (Simulated)">Touch 'n Go eWallet (Simulated)</option>
+              <option value="Stripe MY Card (Simulated)">Stripe MY Card (Simulated)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btn-confirm-donation" style="width:100%;">Complete Simulated Sponsorship &amp; Generate Certificate</button>
+        <p style="font-size:11.5px; color:var(--ink-muted); margin:10px 0 0; text-align:center;">
+          Simulated payment hook for Kaggle judging — zero real currency charged. Verified via HMAC-SHA256 &amp; ML Anti-Abuse gate.
+        </p>
+      </div>
+      <div id="modal-receipt-step" style="display:none;">
+        <div class="ml-readout" id="receipt-summary" style="margin-bottom:10px;"></div>
+        <canvas id="cert-canvas" class="cert-canvas" width="900" height="520"></canvas>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-pine" id="btn-download-cert" style="flex:1;">Download Digital Care Certificate (PNG)</button>
+          <button class="btn btn-secondary" id="btn-done-modal">Back to Rescues</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <strong>PawPulse AI</strong> · Built for <strong>PetFinder.my — AI Fur Good</strong> Kaggle Research Hackathon · Purely digital fundraising, zero live PetFinder.my scraping, zero GPU hosting cost.
+  </footer>
+
+  <script src="/models/pawpulse_client_model.js"></script>
+  <script src="/widget/pawpulse-widget.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

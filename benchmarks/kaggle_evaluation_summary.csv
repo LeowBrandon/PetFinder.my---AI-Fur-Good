@@ -1,0 +1,8 @@
+model_name,roc_auc,qwk_adoption_speed,ece,selective_acc_50pct,latency_p50_ms,cost_usd_per_1k_users,expected_rm_per_1k_users,net_compute_margin_pct,composite_rubric_index
+"1. Static 'Donate Now' (No ML)",0.4745,0.0,0.0,0.7073,0.05,0.05,974.74,99.977,59.9
+"2. Rule-Based Heuristic Scorer",0.8076,0.4564,0.09091,0.8933,0.08,0.06,1208.67,99.978,67.0
+"3. Logistic / Ridge Linear Baseline",0.8502,0.6797,0.01727,0.9267,0.12,0.06,1442.61,99.981,73.7
+"4. Random Forest Baseline (Tabular)",0.8203,0.4675,0.06981,0.8987,1.45,0.12,1579.07,99.966,70.5
+"5. Single Uncalibrated GBDT (Typical /code)",0.8436,0.5027,0.0246,0.9187,0.62,0.14,2729.74,99.977,80.3
+"6. Cloud LLM + Diffusion API Chain",0.7919,0.5845,0.0968,0.8767,1850.0,42.5,2948.12,93.585,60.5
+"7. PawPulse AI Multimodal Stack + Edge (Ours)",0.8889,0.7228,0.01225,0.9613,0.363,0.07,4476.67,99.993,95.1

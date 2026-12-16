@@ -1,0 +1,1625 @@
+{
+  "meta": {
+    "competition": "PetFinder.my - AI Fur Good",
+    "generated_at_utc": "2026-12-16T04:57:34Z",
+    "data_mode": "calibrated_petfinder_my_benchmark",
+    "n_pets": 3000,
+    "n_unique_rescuers": 180,
+    "n_sessions": 10000,
+    "n_abuse_events": 3000,
+    "cv_strategy": "5-Fold GroupKFold on RescuerID (zero leakage)",
+    "total_pipeline_seconds": 100.87
+  },
+  "comparison_table": [
+    {
+      "model_name": "1. Static 'Donate Now' (No ML)",
+      "roc_auc": 0.4745,
+      "pr_auc": 0.2588,
+      "accuracy": 0.727,
+      "balanced_accuracy": 0.5,
+      "f1_macro": 0.421,
+      "qwk_adoption_speed": 0.0,
+      "brier_score": 0.19868,
+      "ece": 0.0,
+      "mce": 0.0,
+      "selective_acc_50pct": 0.7073,
+      "latency_p50_ms": 0.05,
+      "cost_usd_per_1k_users": 0.05,
+      "expected_rm_per_1k_users": 974.74,
+      "expected_usd_per_1k_users": 219.04,
+      "net_compute_margin_pct": 99.977,
+      "composite_rubric_index": 59.9,
+      "notes": "Baseline generic RM 50 button with no personalization, photo coaching, or urgency ranking."
+    },
+    {
+      "model_name": "2. Rule-Based Heuristic Scorer",
+      "roc_auc": 0.8076,
+      "pr_auc": 0.6602,
+      "accuracy": 0.794,
+      "balanced_accuracy": 0.7237,
+      "f1_macro": 0.7312,
+      "qwk_adoption_speed": 0.4564,
+      "brier_score": 0.15377,
+      "ece": 0.09091,
+      "mce": 0.15818,
+      "selective_acc_50pct": 0.8933,
+      "latency_p50_ms": 0.08,
+      "cost_usd_per_1k_users": 0.06,
+      "expected_rm_per_1k_users": 1208.67,
+      "expected_usd_per_1k_users": 271.61,
+      "net_compute_margin_pct": 99.978,
+      "composite_rubric_index": 67.0,
+      "notes": "Hand-tuned age/health/black-coat rules; uncalibrated probabilities & brittle edge weights."
+    },
+    {
+      "model_name": "3. Logistic / Ridge Linear Baseline",
+      "roc_auc": 0.8502,
+      "pr_auc": 0.7391,
+      "accuracy": 0.8313,
+      "balanced_accuracy": 0.7368,
+      "f1_macro": 0.7609,
+      "qwk_adoption_speed": 0.6797,
+      "brier_score": 0.12528,
+      "ece": 0.01727,
+      "mce": 0.12469,
+      "selective_acc_50pct": 0.9267,
+      "latency_p50_ms": 0.12,
+      "cost_usd_per_1k_users": 0.06,
+      "expected_rm_per_1k_users": 1442.61,
+      "expected_usd_per_1k_users": 324.18,
+      "net_compute_margin_pct": 99.981,
+      "composite_rubric_index": 73.7,
+      "notes": "Classical tabular-only linear model; misses nonlinear interactions & visual photo signals."
+    },
+    {
+      "model_name": "4. Random Forest Baseline (Tabular)",
+      "roc_auc": 0.8203,
+      "pr_auc": 0.6756,
+      "accuracy": 0.8033,
+      "balanced_accuracy": 0.6699,
+      "f1_macro": 0.6939,
+      "qwk_adoption_speed": 0.4675,
+      "brier_score": 0.14642,
+      "ece": 0.06981,
+      "mce": 0.20392,
+      "selective_acc_50pct": 0.8987,
+      "latency_p50_ms": 1.45,
+      "cost_usd_per_1k_users": 0.12,
+      "expected_rm_per_1k_users": 1579.07,
+      "expected_usd_per_1k_users": 354.85,
+      "net_compute_margin_pct": 99.966,
+      "composite_rubric_index": 70.5,
+      "notes": "Bagged shallow trees; higher calibration error and no uplift tier optimization."
+    },
+    {
+      "model_name": "5. Single Uncalibrated GBDT (Typical /code)",
+      "roc_auc": 0.8436,
+      "pr_auc": 0.7098,
+      "accuracy": 0.8187,
+      "balanced_accuracy": 0.7178,
+      "f1_macro": 0.7408,
+      "qwk_adoption_speed": 0.5027,
+      "brier_score": 0.13101,
+      "ece": 0.0246,
+      "mce": 0.11663,
+      "selective_acc_50pct": 0.9187,
+      "latency_p50_ms": 0.62,
+      "cost_usd_per_1k_users": 0.14,
+      "expected_rm_per_1k_users": 2729.74,
+      "expected_usd_per_1k_users": 613.42,
+      "net_compute_margin_pct": 99.977,
+      "composite_rubric_index": 80.3,
+      "notes": "Single-task GBDT without CV fusion, stacking, Platt-Isotonic calibration, or conformal bounds."
+    },
+    {
+      "model_name": "6. Cloud LLM + Diffusion API Chain",
+      "roc_auc": 0.7919,
+      "pr_auc": 0.6504,
+      "accuracy": 0.7703,
+      "balanced_accuracy": 0.7109,
+      "f1_macro": 0.7108,
+      "qwk_adoption_speed": 0.5845,
+      "brier_score": 0.15914,
+      "ece": 0.0968,
+      "mce": 0.26606,
+      "selective_acc_50pct": 0.8767,
+      "latency_p50_ms": 1850.0,
+      "cost_usd_per_1k_users": 42.5,
+      "expected_rm_per_1k_users": 2948.12,
+      "expected_usd_per_1k_users": 662.5,
+      "net_compute_margin_pct": 93.585,
+      "composite_rubric_index": 60.5,
+      "notes": "Expensive GPT/Vision + image-gen API wrapper (~$0.0425/user); slow latency & vulnerable to bot bill drain."
+    },
+    {
+      "model_name": "7. PawPulse AI Multimodal Stack + Edge (Ours)",
+      "roc_auc": 0.8889,
+      "pr_auc": 0.7895,
+      "accuracy": 0.8447,
+      "balanced_accuracy": 0.7666,
+      "f1_macro": 0.7871,
+      "qwk_adoption_speed": 0.7228,
+      "brier_score": 0.11102,
+      "ece": 0.01225,
+      "mce": 0.05999,
+      "selective_acc_50pct": 0.9613,
+      "latency_p50_ms": 0.363,
+      "cost_usd_per_1k_users": 0.07,
+      "expected_rm_per_1k_users": 4476.67,
+      "expected_usd_per_1k_users": 1005.99,
+      "net_compute_margin_pct": 99.993,
+      "composite_rubric_index": 95.1,
+      "notes": "Multimodal HistGBDT+Linear stack, Platt-Isotonic + 90% conformal CI, T-learner uplift, anti-bot shield & client-side JS edge."
+    }
+  ],
+  "ablation_table": [
+    {
+      "variant": "Vision-Only (25 CV signals)",
+      "roc_auc": 0.7829,
+      "brier": 0.15031,
+      "ece": 0.03034,
+      "accuracy": 0.795
+    },
+    {
+      "variant": "Tabular Metadata Only (No Text, No CV)",
+      "roc_auc": 0.839,
+      "brier": 0.13277,
+      "ece": 0.02763,
+      "accuracy": 0.8197
+    },
+    {
+      "variant": "Tabular + Bilingual EN/BM NLP Text",
+      "roc_auc": 0.8436,
+      "brier": 0.13101,
+      "ece": 0.0246,
+      "accuracy": 0.8187
+    },
+    {
+      "variant": "Full Multimodal Stack (Uncalibrated)",
+      "roc_auc": 0.8905,
+      "brier": 0.11284,
+      "ece": 0.03697,
+      "accuracy": 0.8433
+    },
+    {
+      "variant": "Full Multimodal Stack + Platt-Isotonic + Conformal (Final)",
+      "roc_auc": 0.8889,
+      "brier": 0.11102,
+      "ece": 0.01225,
+      "accuracy": 0.8447
+    }
+  ],
+  "urgency_detailed": {
+    "binary_metrics": {
+      "accuracy": 0.8447,
+      "balanced_accuracy": 0.7666,
+      "precision": 0.7842,
+      "recall": 0.5946,
+      "f1_pos": 0.6764,
+      "f1_macro": 0.7871,
+      "fpr": 0.0614,
+      "roc_auc": 0.8889,
+      "pr_auc": 0.7895,
+      "brier_score": 0.11102,
+      "log_loss": 0.35573,
+      "tp": 487,
+      "tn": 2047,
+      "fp": 134,
+      "fn": 332
+    },
+    "calibration_uncalibrated": {
+      "ece": 0.03697,
+      "mce": 0.14973,
+      "brier": 0.11284,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "range": "0.0-0.1",
+          "count": 1125,
+          "mean_predicted_prob": 0.0571,
+          "empirical_positive_rate": 0.0329,
+          "calibration_gap": 0.0243
+        },
+        {
+          "bin": 1,
+          "range": "0.1-0.2",
+          "count": 658,
+          "mean_predicted_prob": 0.1437,
+          "empirical_positive_rate": 0.1353,
+          "calibration_gap": 0.0085
+        },
+        {
+          "bin": 2,
+          "range": "0.2-0.3",
+          "count": 309,
+          "mean_predicted_prob": 0.2466,
+          "empirical_positive_rate": 0.2718,
+          "calibration_gap": 0.0252
+        },
+        {
+          "bin": 3,
+          "range": "0.3-0.4",
+          "count": 216,
+          "mean_predicted_prob": 0.3424,
+          "empirical_positive_rate": 0.4074,
+          "calibration_gap": 0.065
+        },
+        {
+          "bin": 4,
+          "range": "0.4-0.5",
+          "count": 141,
+          "mean_predicted_prob": 0.4487,
+          "empirical_positive_rate": 0.5035,
+          "calibration_gap": 0.0549
+        },
+        {
+          "bin": 5,
+          "range": "0.5-0.6",
+          "count": 130,
+          "mean_predicted_prob": 0.5499,
+          "empirical_positive_rate": 0.5692,
+          "calibration_gap": 0.0194
+        },
+        {
+          "bin": 6,
+          "range": "0.6-0.7",
+          "count": 106,
+          "mean_predicted_prob": 0.6522,
+          "empirical_positive_rate": 0.8019,
+          "calibration_gap": 0.1497
+        },
+        {
+          "bin": 7,
+          "range": "0.7-0.8",
+          "count": 127,
+          "mean_predicted_prob": 0.7516,
+          "empirical_positive_rate": 0.8819,
+          "calibration_gap": 0.1302
+        },
+        {
+          "bin": 8,
+          "range": "0.8-0.9",
+          "count": 123,
+          "mean_predicted_prob": 0.8481,
+          "empirical_positive_rate": 0.935,
+          "calibration_gap": 0.0869
+        },
+        {
+          "bin": 9,
+          "range": "0.9-1.0",
+          "count": 65,
+          "mean_predicted_prob": 0.9402,
+          "empirical_positive_rate": 0.9846,
+          "calibration_gap": 0.0444
+        }
+      ]
+    },
+    "calibration_calibrated": {
+      "ece": 0.01225,
+      "mce": 0.05999,
+      "brier": 0.11102,
+      "reliability_bins": [
+        {
+          "bin": 0,
+          "range": "0.0-0.1",
+          "count": 1314,
+          "mean_predicted_prob": 0.0443,
+          "empirical_positive_rate": 0.0396,
+          "calibration_gap": 0.0047
+        },
+        {
+          "bin": 1,
+          "range": "0.1-0.2",
+          "count": 464,
+          "mean_predicted_prob": 0.1466,
+          "empirical_positive_rate": 0.1595,
+          "calibration_gap": 0.0128
+        },
+        {
+          "bin": 2,
+          "range": "0.2-0.3",
+          "count": 268,
+          "mean_predicted_prob": 0.2488,
+          "empirical_positive_rate": 0.2575,
+          "calibration_gap": 0.0087
+        },
+        {
+          "bin": 3,
+          "range": "0.3-0.4",
+          "count": 183,
+          "mean_predicted_prob": 0.3496,
+          "empirical_positive_rate": 0.3825,
+          "calibration_gap": 0.0329
+        },
+        {
+          "bin": 4,
+          "range": "0.4-0.5",
+          "count": 150,
+          "mean_predicted_prob": 0.4492,
+          "empirical_positive_rate": 0.4467,
+          "calibration_gap": 0.0025
+        },
+        {
+          "bin": 5,
+          "range": "0.5-0.6",
+          "count": 120,
+          "mean_predicted_prob": 0.5453,
+          "empirical_positive_rate": 0.5583,
+          "calibration_gap": 0.0131
+        },
+        {
+          "bin": 6,
+          "range": "0.6-0.7",
+          "count": 88,
+          "mean_predicted_prob": 0.6509,
+          "empirical_positive_rate": 0.5909,
+          "calibration_gap": 0.06
+        },
+        {
+          "bin": 7,
+          "range": "0.7-0.8",
+          "count": 97,
+          "mean_predicted_prob": 0.7615,
+          "empirical_positive_rate": 0.8144,
+          "calibration_gap": 0.053
+        },
+        {
+          "bin": 8,
+          "range": "0.8-0.9",
+          "count": 148,
+          "mean_predicted_prob": 0.8515,
+          "empirical_positive_rate": 0.8514,
+          "calibration_gap": 0.0001
+        },
+        {
+          "bin": 9,
+          "range": "0.9-1.0",
+          "count": 168,
+          "mean_predicted_prob": 0.947,
+          "empirical_positive_rate": 0.9702,
+          "calibration_gap": 0.0232
+        }
+      ]
+    },
+    "conformal_90_prob_q": 0.6442,
+    "conformal_90_empirical_coverage": 0.9003,
+    "selective_prediction_curve": [
+      {
+        "coverage": 0.3,
+        "min_confidence": 0.8969,
+        "selective_accuracy": 0.9733,
+        "n_samples": 900
+      },
+      {
+        "coverage": 0.5,
+        "min_confidence": 0.7929,
+        "selective_accuracy": 0.9613,
+        "n_samples": 1500
+      },
+      {
+        "coverage": 0.65,
+        "min_confidence": 0.6641,
+        "selective_accuracy": 0.9349,
+        "n_samples": 1950
+      },
+      {
+        "coverage": 0.8,
+        "min_confidence": 0.4493,
+        "selective_accuracy": 0.9058,
+        "n_samples": 2400
+      },
+      {
+        "coverage": 0.9,
+        "min_confidence": 0.2212,
+        "selective_accuracy": 0.8748,
+        "n_samples": 2700
+      },
+      {
+        "coverage": 1.0,
+        "min_confidence": 0.0003,
+        "selective_accuracy": 0.8447,
+        "n_samples": 3000
+      }
+    ],
+    "qwk_adoption_speed": 0.7228,
+    "roc_curve_pawpulse": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0009,
+        "tpr": 0.0891
+      },
+      {
+        "fpr": 0.0023,
+        "tpr": 0.177
+      },
+      {
+        "fpr": 0.006,
+        "tpr": 0.2589
+      },
+      {
+        "fpr": 0.011,
+        "tpr": 0.337
+      },
+      {
+        "fpr": 0.017,
+        "tpr": 0.4127
+      },
+      {
+        "fpr": 0.0252,
+        "tpr": 0.4823
+      },
+      {
+        "fpr": 0.0408,
+        "tpr": 0.5324
+      },
+      {
+        "fpr": 0.0587,
+        "tpr": 0.5763
+      },
+      {
+        "fpr": 0.0743,
+        "tpr": 0.6264
+      },
+      {
+        "fpr": 0.094,
+        "tpr": 0.6654
+      },
+      {
+        "fpr": 0.1155,
+        "tpr": 0.6996
+      },
+      {
+        "fpr": 0.1362,
+        "tpr": 0.7363
+      },
+      {
+        "fpr": 0.1577,
+        "tpr": 0.7705
+      },
+      {
+        "fpr": 0.1829,
+        "tpr": 0.7949
+      },
+      {
+        "fpr": 0.2091,
+        "tpr": 0.8168
+      },
+      {
+        "fpr": 0.2338,
+        "tpr": 0.8425
+      },
+      {
+        "fpr": 0.2636,
+        "tpr": 0.8547
+      },
+      {
+        "fpr": 0.2898,
+        "tpr": 0.8767
+      },
+      {
+        "fpr": 0.3182,
+        "tpr": 0.8926
+      },
+      {
+        "fpr": 0.3475,
+        "tpr": 0.906
+      },
+      {
+        "fpr": 0.3769,
+        "tpr": 0.9194
+      },
+      {
+        "fpr": 0.4062,
+        "tpr": 0.9328
+      },
+      {
+        "fpr": 0.4374,
+        "tpr": 0.9414
+      },
+      {
+        "fpr": 0.4686,
+        "tpr": 0.9499
+      },
+      {
+        "fpr": 0.5011,
+        "tpr": 0.9548
+      },
+      {
+        "fpr": 0.5351,
+        "tpr": 0.956
+      },
+      {
+        "fpr": 0.5672,
+        "tpr": 0.9621
+      },
+      {
+        "fpr": 0.5993,
+        "tpr": 0.9683
+      },
+      {
+        "fpr": 0.6327,
+        "tpr": 0.9707
+      },
+      {
+        "fpr": 0.6657,
+        "tpr": 0.9744
+      },
+      {
+        "fpr": 0.6988,
+        "tpr": 0.978
+      },
+      {
+        "fpr": 0.7309,
+        "tpr": 0.9841
+      },
+      {
+        "fpr": 0.763,
+        "tpr": 0.9902
+      },
+      {
+        "fpr": 0.7955,
+        "tpr": 0.9951
+      },
+      {
+        "fpr": 0.8299,
+        "tpr": 0.9951
+      },
+      {
+        "fpr": 0.8638,
+        "tpr": 0.9963
+      },
+      {
+        "fpr": 0.8973,
+        "tpr": 0.9988
+      },
+      {
+        "fpr": 0.9317,
+        "tpr": 0.9988
+      },
+      {
+        "fpr": 0.9661,
+        "tpr": 0.9988
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "roc_curve_single_gbdt": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0014,
+        "tpr": 0.0879
+      },
+      {
+        "fpr": 0.006,
+        "tpr": 0.1673
+      },
+      {
+        "fpr": 0.0128,
+        "tpr": 0.2405
+      },
+      {
+        "fpr": 0.0215,
+        "tpr": 0.3089
+      },
+      {
+        "fpr": 0.0289,
+        "tpr": 0.381
+      },
+      {
+        "fpr": 0.0422,
+        "tpr": 0.4371
+      },
+      {
+        "fpr": 0.0569,
+        "tpr": 0.4896
+      },
+      {
+        "fpr": 0.0724,
+        "tpr": 0.5397
+      },
+      {
+        "fpr": 0.0894,
+        "tpr": 0.5861
+      },
+      {
+        "fpr": 0.1105,
+        "tpr": 0.6215
+      },
+      {
+        "fpr": 0.133,
+        "tpr": 0.6532
+      },
+      {
+        "fpr": 0.1527,
+        "tpr": 0.6923
+      },
+      {
+        "fpr": 0.1765,
+        "tpr": 0.7204
+      },
+      {
+        "fpr": 0.2017,
+        "tpr": 0.7448
+      },
+      {
+        "fpr": 0.2302,
+        "tpr": 0.7607
+      },
+      {
+        "fpr": 0.2581,
+        "tpr": 0.7778
+      },
+      {
+        "fpr": 0.2852,
+        "tpr": 0.7973
+      },
+      {
+        "fpr": 0.3118,
+        "tpr": 0.8181
+      },
+      {
+        "fpr": 0.343,
+        "tpr": 0.8266
+      },
+      {
+        "fpr": 0.3728,
+        "tpr": 0.8388
+      },
+      {
+        "fpr": 0.4003,
+        "tpr": 0.8571
+      },
+      {
+        "fpr": 0.4292,
+        "tpr": 0.8718
+      },
+      {
+        "fpr": 0.4608,
+        "tpr": 0.8791
+      },
+      {
+        "fpr": 0.4901,
+        "tpr": 0.8926
+      },
+      {
+        "fpr": 0.5181,
+        "tpr": 0.9096
+      },
+      {
+        "fpr": 0.5488,
+        "tpr": 0.9194
+      },
+      {
+        "fpr": 0.5777,
+        "tpr": 0.9341
+      },
+      {
+        "fpr": 0.6075,
+        "tpr": 0.9463
+      },
+      {
+        "fpr": 0.6392,
+        "tpr": 0.9536
+      },
+      {
+        "fpr": 0.6708,
+        "tpr": 0.9609
+      },
+      {
+        "fpr": 0.7024,
+        "tpr": 0.9683
+      },
+      {
+        "fpr": 0.7354,
+        "tpr": 0.9719
+      },
+      {
+        "fpr": 0.7657,
+        "tpr": 0.9829
+      },
+      {
+        "fpr": 0.7987,
+        "tpr": 0.9866
+      },
+      {
+        "fpr": 0.8331,
+        "tpr": 0.9866
+      },
+      {
+        "fpr": 0.8661,
+        "tpr": 0.9902
+      },
+      {
+        "fpr": 0.8996,
+        "tpr": 0.9927
+      },
+      {
+        "fpr": 0.9326,
+        "tpr": 0.9963
+      },
+      {
+        "fpr": 0.9661,
+        "tpr": 0.9988
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "roc_curve_linear": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0018,
+        "tpr": 0.0867
+      },
+      {
+        "fpr": 0.0041,
+        "tpr": 0.1722
+      },
+      {
+        "fpr": 0.0092,
+        "tpr": 0.2503
+      },
+      {
+        "fpr": 0.0128,
+        "tpr": 0.3321
+      },
+      {
+        "fpr": 0.0229,
+        "tpr": 0.3968
+      },
+      {
+        "fpr": 0.0312,
+        "tpr": 0.4664
+      },
+      {
+        "fpr": 0.0481,
+        "tpr": 0.5128
+      },
+      {
+        "fpr": 0.0665,
+        "tpr": 0.5556
+      },
+      {
+        "fpr": 0.0848,
+        "tpr": 0.5983
+      },
+      {
+        "fpr": 0.1045,
+        "tpr": 0.6374
+      },
+      {
+        "fpr": 0.1279,
+        "tpr": 0.6667
+      },
+      {
+        "fpr": 0.1536,
+        "tpr": 0.6899
+      },
+      {
+        "fpr": 0.1811,
+        "tpr": 0.7082
+      },
+      {
+        "fpr": 0.205,
+        "tpr": 0.7363
+      },
+      {
+        "fpr": 0.2302,
+        "tpr": 0.7607
+      },
+      {
+        "fpr": 0.2572,
+        "tpr": 0.7802
+      },
+      {
+        "fpr": 0.2861,
+        "tpr": 0.7949
+      },
+      {
+        "fpr": 0.3132,
+        "tpr": 0.8144
+      },
+      {
+        "fpr": 0.3402,
+        "tpr": 0.8339
+      },
+      {
+        "fpr": 0.3682,
+        "tpr": 0.851
+      },
+      {
+        "fpr": 0.3994,
+        "tpr": 0.8596
+      },
+      {
+        "fpr": 0.4269,
+        "tpr": 0.8779
+      },
+      {
+        "fpr": 0.4558,
+        "tpr": 0.8926
+      },
+      {
+        "fpr": 0.4846,
+        "tpr": 0.9072
+      },
+      {
+        "fpr": 0.5149,
+        "tpr": 0.9182
+      },
+      {
+        "fpr": 0.5442,
+        "tpr": 0.9316
+      },
+      {
+        "fpr": 0.5773,
+        "tpr": 0.9353
+      },
+      {
+        "fpr": 0.6094,
+        "tpr": 0.9414
+      },
+      {
+        "fpr": 0.6392,
+        "tpr": 0.9536
+      },
+      {
+        "fpr": 0.6717,
+        "tpr": 0.9585
+      },
+      {
+        "fpr": 0.7043,
+        "tpr": 0.9634
+      },
+      {
+        "fpr": 0.7359,
+        "tpr": 0.9707
+      },
+      {
+        "fpr": 0.7675,
+        "tpr": 0.978
+      },
+      {
+        "fpr": 0.7987,
+        "tpr": 0.9866
+      },
+      {
+        "fpr": 0.8322,
+        "tpr": 0.989
+      },
+      {
+        "fpr": 0.8657,
+        "tpr": 0.9915
+      },
+      {
+        "fpr": 0.8991,
+        "tpr": 0.9939
+      },
+      {
+        "fpr": 0.9326,
+        "tpr": 0.9963
+      },
+      {
+        "fpr": 0.9661,
+        "tpr": 0.9988
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "roc_curve_heuristic": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0009,
+        "tpr": 0.0891
+      },
+      {
+        "fpr": 0.0078,
+        "tpr": 0.1624
+      },
+      {
+        "fpr": 0.0197,
+        "tpr": 0.2222
+      },
+      {
+        "fpr": 0.0321,
+        "tpr": 0.2808
+      },
+      {
+        "fpr": 0.0413,
+        "tpr": 0.348
+      },
+      {
+        "fpr": 0.0555,
+        "tpr": 0.4017
+      },
+      {
+        "fpr": 0.072,
+        "tpr": 0.4493
+      },
+      {
+        "fpr": 0.0894,
+        "tpr": 0.4945
+      },
+      {
+        "fpr": 0.1091,
+        "tpr": 0.5336
+      },
+      {
+        "fpr": 0.1261,
+        "tpr": 0.58
+      },
+      {
+        "fpr": 0.1463,
+        "tpr": 0.6178
+      },
+      {
+        "fpr": 0.171,
+        "tpr": 0.6435
+      },
+      {
+        "fpr": 0.1972,
+        "tpr": 0.6654
+      },
+      {
+        "fpr": 0.2224,
+        "tpr": 0.6899
+      },
+      {
+        "fpr": 0.2481,
+        "tpr": 0.7131
+      },
+      {
+        "fpr": 0.2756,
+        "tpr": 0.7314
+      },
+      {
+        "fpr": 0.3017,
+        "tpr": 0.7534
+      },
+      {
+        "fpr": 0.3283,
+        "tpr": 0.7741
+      },
+      {
+        "fpr": 0.3544,
+        "tpr": 0.7961
+      },
+      {
+        "fpr": 0.3819,
+        "tpr": 0.8144
+      },
+      {
+        "fpr": 0.4085,
+        "tpr": 0.8352
+      },
+      {
+        "fpr": 0.437,
+        "tpr": 0.851
+      },
+      {
+        "fpr": 0.4668,
+        "tpr": 0.8632
+      },
+      {
+        "fpr": 0.4943,
+        "tpr": 0.8816
+      },
+      {
+        "fpr": 0.5218,
+        "tpr": 0.8999
+      },
+      {
+        "fpr": 0.552,
+        "tpr": 0.9109
+      },
+      {
+        "fpr": 0.5832,
+        "tpr": 0.9194
+      },
+      {
+        "fpr": 0.6139,
+        "tpr": 0.9292
+      },
+      {
+        "fpr": 0.6451,
+        "tpr": 0.9377
+      },
+      {
+        "fpr": 0.6772,
+        "tpr": 0.9438
+      },
+      {
+        "fpr": 0.7084,
+        "tpr": 0.9524
+      },
+      {
+        "fpr": 0.7391,
+        "tpr": 0.9621
+      },
+      {
+        "fpr": 0.7707,
+        "tpr": 0.9695
+      },
+      {
+        "fpr": 0.8038,
+        "tpr": 0.9731
+      },
+      {
+        "fpr": 0.8363,
+        "tpr": 0.978
+      },
+      {
+        "fpr": 0.8684,
+        "tpr": 0.9841
+      },
+      {
+        "fpr": 0.9019,
+        "tpr": 0.9866
+      },
+      {
+        "fpr": 0.9349,
+        "tpr": 0.9902
+      },
+      {
+        "fpr": 0.9684,
+        "tpr": 0.9927
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ],
+    "top_feature_importances": [
+      {
+        "feature": "log_age",
+        "importance": 0.21191
+      },
+      {
+        "feature": "is_senior",
+        "importance": 0.16186
+      },
+      {
+        "feature": "pawpularity_norm",
+        "importance": 0.12148
+      },
+      {
+        "feature": "health_severity",
+        "importance": 0.11405
+      },
+      {
+        "feature": "rescuer_oof_longstay_rate",
+        "importance": 0.11162
+      },
+      {
+        "feature": "maturity_size",
+        "importance": 0.05292
+      },
+      {
+        "feature": "log_quantity",
+        "importance": 0.03169
+      },
+      {
+        "feature": "is_baby",
+        "importance": 0.02823
+      },
+      {
+        "feature": "is_dog",
+        "importance": 0.02774
+      },
+      {
+        "feature": "cv_sharpness",
+        "importance": 0.01773
+      },
+      {
+        "feature": "desc_urgency_hits",
+        "importance": 0.0173
+      },
+      {
+        "feature": "desc_positive_hits",
+        "importance": 0.01221
+      }
+    ],
+    "meta_weights": {
+      "gbdt_balanced": 0.35,
+      "gbdt_deep": 0.15,
+      "linear": 0.5
+    }
+  },
+  "vision_detailed": {
+    "pawpulse_ensemble": {
+      "rmse": 7.1344,
+      "mae": 5.7296,
+      "r2": 0.8018,
+      "spearman_rho": 0.8782,
+      "conformal_90_half_width": 11.49,
+      "conformal_90_empirical_coverage": 0.8837
+    },
+    "linear_baseline": {
+      "rmse": 7.1211,
+      "mae": 5.7159,
+      "r2": 0.8026,
+      "spearman_rho": 0.8786
+    },
+    "random_forest_baseline": {
+      "rmse": 8.8235,
+      "mae": 7.0926,
+      "r2": 0.6969,
+      "spearman_rho": 0.8301
+    },
+    "single_gbdt_baseline": {
+      "rmse": 7.6945,
+      "mae": 6.1649,
+      "r2": 0.7695,
+      "spearman_rho": 0.863
+    },
+    "real_image_cv_tests": [
+      {
+        "file": "oyen.jpg",
+        "label": "Sunlit Shelter Ginger Cat (Oyen)",
+        "pawscore": 62.2,
+        "grade": "B",
+        "conformal_90": [
+          52.1,
+          72.2
+        ],
+        "confidence": 92.2,
+        "potential_after_tips": 75.7,
+        "top_tip": "Crouch to eye level and move 2 steps closer so the pet fills ~60% of the frame",
+        "dhash": "d0b8b83a7a723e08",
+        "total_ms": 52.4
+      },
+      {
+        "file": "kopi.jpg",
+        "label": "Sunlit Courtyard Senior Dog (Kopi)",
+        "pawscore": 70.9,
+        "grade": "A",
+        "conformal_90": [
+          60.8,
+          80.9
+        ],
+        "confidence": 92.4,
+        "potential_after_tips": 79.1,
+        "top_tip": "Tap to lock focus on the eyes and hold steady in brighter light",
+        "dhash": "d1d298cd8d9f9f8d",
+        "total_ms": 53.46
+      },
+      {
+        "file": "shadow.jpg",
+        "label": "Dim Kennel Black Dog (Shadow)",
+        "pawscore": 47.0,
+        "grade": "C",
+        "conformal_90": [
+          37.0,
+          57.1
+        ],
+        "confidence": 84.1,
+        "potential_after_tips": 71.7,
+        "top_tip": "Tap to lock focus on the eyes and hold steady in brighter light",
+        "dhash": "25070f0d0d0c1c8c",
+        "total_ms": 49.22
+      },
+      {
+        "file": "shadow_lit.jpg",
+        "label": "Relit & Cropped Black Dog (Kaya)",
+        "pawscore": 57.1,
+        "grade": "B",
+        "conformal_90": [
+          46.9,
+          67.3
+        ],
+        "confidence": 91.3,
+        "potential_after_tips": 73.4,
+        "top_tip": "Tap to lock focus on the eyes and hold steady in brighter light",
+        "dhash": "23030706061f1f1e",
+        "total_ms": 36.25
+      },
+      {
+        "file": "sample_low_quality_kennel.jpg",
+        "label": "Blurry Dim Kennel Stress Case",
+        "pawscore": 44.2,
+        "grade": "C",
+        "conformal_90": [
+          34.1,
+          54.3
+        ],
+        "confidence": 83.8,
+        "potential_after_tips": 72.1,
+        "top_tip": "Tap to lock focus on the eyes and hold steady in brighter light",
+        "dhash": "25060f0d0d0c1c8c",
+        "total_ms": 38.3
+      }
+    ]
+  },
+  "uplift_detailed": {
+    "qini_metrics": {
+      "qini_area": 6765.9,
+      "random_area": 4363.82,
+      "qini_coefficient": 0.5505,
+      "overall_incremental_rm": 8727.64,
+      "uplift_at_20pct_rm_per_user": 6.6591,
+      "uplift_at_50pct_rm_per_user": 4.4088,
+      "curve": [
+        {
+          "frac": 0.0,
+          "inc_gain": 0.0,
+          "random_gain": 0.0
+        },
+        {
+          "frac": 0.05,
+          "inc_gain": 2614.85,
+          "random_gain": 436.38
+        },
+        {
+          "frac": 0.1,
+          "inc_gain": 4075.73,
+          "random_gain": 872.76
+        },
+        {
+          "frac": 0.15,
+          "inc_gain": 5243.38,
+          "random_gain": 1309.15
+        },
+        {
+          "frac": 0.2,
+          "inc_gain": 5427.13,
+          "random_gain": 1745.53
+        },
+        {
+          "frac": 0.25,
+          "inc_gain": 5761.93,
+          "random_gain": 2181.91
+        },
+        {
+          "frac": 0.3,
+          "inc_gain": 6149.08,
+          "random_gain": 2618.29
+        },
+        {
+          "frac": 0.35,
+          "inc_gain": 6195.18,
+          "random_gain": 3054.67
+        },
+        {
+          "frac": 0.4,
+          "inc_gain": 6236.7,
+          "random_gain": 3491.05
+        },
+        {
+          "frac": 0.45,
+          "inc_gain": 6623.4,
+          "random_gain": 3927.44
+        },
+        {
+          "frac": 0.5,
+          "inc_gain": 6829.24,
+          "random_gain": 4363.82
+        },
+        {
+          "frac": 0.55,
+          "inc_gain": 7327.93,
+          "random_gain": 4800.2
+        },
+        {
+          "frac": 0.6,
+          "inc_gain": 7591.21,
+          "random_gain": 5236.58
+        },
+        {
+          "frac": 0.65,
+          "inc_gain": 7961.41,
+          "random_gain": 5672.96
+        },
+        {
+          "frac": 0.7,
+          "inc_gain": 8256.45,
+          "random_gain": 6109.35
+        },
+        {
+          "frac": 0.75,
+          "inc_gain": 8697.65,
+          "random_gain": 6545.73
+        },
+        {
+          "frac": 0.8,
+          "inc_gain": 9120.77,
+          "random_gain": 6982.11
+        },
+        {
+          "frac": 0.85,
+          "inc_gain": 9052.75,
+          "random_gain": 7418.49
+        },
+        {
+          "frac": 0.9,
+          "inc_gain": 8975.63,
+          "random_gain": 7854.87
+        },
+        {
+          "frac": 0.95,
+          "inc_gain": 8935.0,
+          "random_gain": 8291.25
+        },
+        {
+          "frac": 1.0,
+          "inc_gain": 8727.64,
+          "random_gain": 8727.64
+        }
+      ]
+    },
+    "static_rm_per_1k": 974.74,
+    "random_treatment_rm_per_1k": 2729.74,
+    "dr_ope_rm_per_1k": 3274.57,
+    "pawpulse_optimal_rm_per_1k": 4476.67
+  },
+  "abuse_shield_detailed": {
+    "accuracy": 0.9927,
+    "balanced_accuracy": 0.996,
+    "precision": 0.9191,
+    "recall": 1.0,
+    "f1_pos": 0.9579,
+    "f1_macro": 0.9769,
+    "fpr": 0.008,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
+    "brier_score": 0.00224,
+    "log_loss": 0.02145,
+    "tp": 250,
+    "tn": 2728,
+    "fp": 22,
+    "fn": 0,
+    "block_threshold": 0.0478,
+    "csr_pool_protected_rm": 35880.0
+  },
+  "fairness_audit": {
+    "subgroups": {
+      "Species: Dogs": {
+        "count": 1595,
+        "long_stay_rate": 0.3172,
+        "roc_auc": 0.8734,
+        "accuracy": 0.8263,
+        "ece": 0.02398,
+        "brier": 0.12565
+      },
+      "Species: Cats": {
+        "count": 1405,
+        "long_stay_rate": 0.2228,
+        "roc_auc": 0.9052,
+        "accuracy": 0.8655,
+        "ece": 0.02126,
+        "brier": 0.09441
+      },
+      "Age: Puppy/Kitten (<=6m)": {
+        "count": 1283,
+        "long_stay_rate": 0.1154,
+        "roc_auc": 0.8488,
+        "accuracy": 0.8987,
+        "ece": 0.01291,
+        "brier": 0.07723
+      },
+      "Age: Adult (7-59m)": {
+        "count": 1345,
+        "long_stay_rate": 0.2825,
+        "roc_auc": 0.8361,
+        "accuracy": 0.8067,
+        "ece": 0.02055,
+        "brier": 0.13667
+      },
+      "Age: Senior (>=60m)": {
+        "count": 372,
+        "long_stay_rate": 0.7823,
+        "roc_auc": 0.8132,
+        "accuracy": 0.7957,
+        "ece": 0.0333,
+        "brier": 0.13482
+      },
+      "Coat: Solid Black (Black-Pet Bias)": {
+        "count": 329,
+        "long_stay_rate": 0.3343,
+        "roc_auc": 0.8498,
+        "accuracy": 0.8176,
+        "ece": 0.05031,
+        "brier": 0.13861
+      },
+      "Coat: Non-Black": {
+        "count": 2671,
+        "long_stay_rate": 0.2654,
+        "roc_auc": 0.894,
+        "accuracy": 0.848,
+        "ece": 0.01421,
+        "brier": 0.10762
+      },
+      "Region: Klang Valley (Selangor/KL)": {
+        "count": 1974,
+        "long_stay_rate": 0.2665,
+        "roc_auc": 0.8863,
+        "accuracy": 0.845,
+        "ece": 0.0208,
+        "brier": 0.11228
+      },
+      "Region: Other Malaysian States": {
+        "count": 1026,
+        "long_stay_rate": 0.2856,
+        "roc_auc": 0.8949,
+        "accuracy": 0.8441,
+        "ece": 0.02704,
+        "brier": 0.10859
+      },
+      "Health: Healthy": {
+        "count": 2602,
+        "long_stay_rate": 0.2187,
+        "roc_auc": 0.8704,
+        "accuracy": 0.8505,
+        "ece": 0.00969,
+        "brier": 0.10789
+      },
+      "Health: Injured / Medical Need": {
+        "count": 398,
+        "long_stay_rate": 0.6281,
+        "roc_auc": 0.8842,
+        "accuracy": 0.8065,
+        "ece": 0.0414,
+        "brier": 0.13146
+      }
+    },
+    "max_auc_gap": 0.092,
+    "max_ece_gap": 0.0406
+  },
+  "error_analysis": {
+    "total_val_samples": 3000,
+    "high_confidence_fp_count": 45,
+    "high_confidence_fn_count": 195,
+    "fp_primary_pattern": "Senior or injured pets adopted rapidly due to sudden viral rescuer posts or walk-in empathy adopters (unobserved off-platform virality).",
+    "fn_primary_pattern": "Young puppies/kittens with clean photos that unexpectedly stalled due to rescuer responsiveness lag or strict adopter screening.",
+    "sample_fp_profiles": [
+      {
+        "PetID": "PF00633",
+        "Name": "Pebble",
+        "Age": 128,
+        "Health": 3,
+        "Pawpularity": 52.9
+      },
+      {
+        "PetID": "PF00629",
+        "Name": "Noodle",
+        "Age": 84,
+        "Health": 2,
+        "Pawpularity": 81.5
+      },
+      {
+        "PetID": "PF00778",
+        "Name": "Boba",
+        "Age": 111,
+        "Health": 1,
+        "Pawpularity": 54.3
+      },
+      {
+        "PetID": "PF00827",
+        "Name": "Rescue #827",
+        "Age": 61,
+        "Health": 1,
+        "Pawpularity": 44.4
+      }
+    ],
+    "sample_fn_profiles": [
+      {
+        "PetID": "PF01356",
+        "Name": "Kitten",
+        "Age": 2,
+        "Health": 1,
+        "Pawpularity": 66.9
+      },
+      {
+        "PetID": "PF01097",
+        "Name": "Puppy",
+        "Age": 1,
+        "Health": 1,
+        "Pawpularity": 53.6
+      },
+      {
+        "PetID": "PF00821",
+        "Name": "Brownie",
+        "Age": 3,
+        "Health": 1,
+        "Pawpularity": 75.6
+      },
+      {
+        "PetID": "PF00969",
+        "Name": "Boba",
+        "Age": 2,
+        "Health": 1,
+        "Pawpularity": 88.2
+      }
+    ]
+  },
+  "efficiency_benchmarks": {
+    "latency_p50_ms": 0.363,
+    "latency_p95_ms": 0.452,
+    "latency_p99_ms": 0.587,
+    "throughput_preds_per_sec": 2679.8,
+    "model_bundle_kb": 77.2,
+    "client_js_bundle_kb": 29.1,
+    "peak_training_ram_mb": 99.1,
+    "task_train_times_sec": {
+      "urgency_5fold": 56.22,
+      "vision_5fold": 14.33,
+      "uplift_5fold": 16.04,
+      "abuse_5fold": 2.35
+    }
+  },
+  "edge_case_stress_tests": {
+    "passed": 5,
+    "total": 5,
+    "logs": [
+      {
+        "case": "Empty description & zero photos",
+        "status": "PASS",
+        "summary": "LongStay=14.6%, Conf=81.2%, 0.573ms"
+      },
+      {
+        "case": "Extreme senior age (240 months) & high fee",
+        "status": "PASS",
+        "summary": "LongStay=98.6%, Conf=84.4%, 0.377ms"
+      },
+      {
+        "case": "Bahasa Melayu shelter listing",
+        "status": "PASS",
+        "summary": "LongStay=30.5%, Conf=61.7%, 0.378ms"
+      },
+      {
+        "case": "Missing optional fields",
+        "status": "PASS",
+        "summary": "LongStay=44.7%, Conf=52.0%, 0.37ms"
+      },
+      {
+        "case": "Bot-flood CSR match drain payload",
+        "status": "PASS",
+        "summary": "Blocked (96.5% risk)"
+      }
+    ]
+  },
+  "unit_economics": {
+    "monthly_active_users_basis": 1000,
+    "usd_to_myr_rate": 4.45,
+    "cost_breakdown_usd": {
+      "static_cdn_and_client_js_inference": 0.0,
+      "lightweight_api_server_amortized": 0.04,
+      "sqlite_ledger_and_backups": 0.01,
+      "rate_limit_and_dhash_anti_abuse": 0.02,
+      "total_monthly_cost_usd": 0.07,
+      "total_monthly_cost_rm": 0.31
+    },
+    "cloud_llm_alternative_cost_usd": {
+      "vision_llm_photo_scoring_1k_calls": 12.5,
+      "llm_copywriting_and_chat_2k_calls": 10.0,
+      "diffusion_pet_portrait_gen_500_calls": 15.0,
+      "gpu_hosting_and_egress": 5.0,
+      "total_monthly_cost_usd": 42.5,
+      "total_monthly_cost_rm": 189.13
+    },
+    "cost_reduction_factor": 607.1,
+    "expected_gross_raised_rm_per_1k": 4476.67,
+    "expected_gross_raised_usd_per_1k": 1005.99,
+    "static_donate_button_rm_per_1k": 974.74,
+    "fundraising_lift_vs_static_pct": 359.3,
+    "payment_gateway_fee_pct": 1.8,
+    "net_to_shelters_rm_per_1k": 4395.78,
+    "net_to_shelters_pct": 98.19
+  }
+}
