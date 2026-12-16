@@ -1,0 +1,2 @@
+# PetFinder.my---AI-Fur-Good
+Build a working digital fundraising system backed by data science or machine learning to help PetFinder.my, shelters, and individual rescuers effectively raise money online.
