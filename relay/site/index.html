@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Care Relay · Pet rescue giving</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="mark.svg">
+<script defer src="engine.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<a href="#give" class="brand"><img src="mark.svg" width="38" height="38" alt="">Care Relay</a>
+<nav><a href="#give">Give</a><a href="#intake">Add a rescue</a><a href="#lab">Impact lab</a></nav>
+<button id="history" class="outline"><svg viewBox="0 0 24 24"><path d="M5 21V3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2zM9 10h6m-6 4h4"/></svg> Receipts</button>
+</div></header>
+<main class="wrap" id="main"><p role="status">Loading the local care model…</p></main>
+<footer class="wrap row"><span>Care Relay · Malaysian rescue sandbox</span><a href="https://github.com/LeowBrandon/PetFinder.my---AI-Fur-Good">Source &amp; methods ↗</a></footer>
+<dialog id="dialog" aria-labelledby="title"></dialog>
+<template id="giving">
+<section class="banner row">
+<div><div class="eyebrow"><i></i> MALAYSIA &nbsp; / &nbsp; GIVING SANDBOX</div>
+<h1>One gift, <em>more paws.</em></h1>
+<p>Cover daily care for pets who may wait longer for a home.</p></div>
+<div class="match"><svg viewBox="0 0 24 24"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14M12 7C2 7 6-3 12 7c6-10 10 0 0 0"/></svg><div><b>1:1 sponsor match</b><br><span id="fund"></span></div></div>
+</section>
+<div class="layout">
+<section><div class="row heading"><h2>Meet the rescues</h2><button class="link" id="why">How we split gifts <span>↗</span></button></div>
+<div id="cards"></div>
+<p class="note">Illustrative rescue cases. Stay estimates use historical adoption data and don’t measure medical urgency.</p>
+</section>
+<aside>
+<div class="row"><h2>Your gift</h2><span class="tag">Demo only</span></div>
+<label for="amount">Amount in Malaysian ringgit</label>
+<div class="money">RM <input id="amount" type="number" min="1" max="500" value="60" required></div>
+<div class="row presets"><button>20</button><button>60</button><button>100</button><button>200</button></div>
+<label>Split between selected pets</label>
+<div class="switch"><button id="guided">Care weighted</button><button id="even">Equal</button></div>
+<div id="summary" aria-live="polite"></div>
+<button class="primary" id="review">Review gift <span>→</span></button>
+<small>Simulated checkout · No money moves</small>
+</aside>
+</div>
+</template>
+</body></html>
