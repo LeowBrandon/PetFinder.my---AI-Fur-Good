@@ -26,9 +26,7 @@ from .dataset import (
     BREED_LABELS,
     COLOR_LABELS,
     MALAYSIA_STATES,
-    discover_kaggle_input_files,
-    generate_calibrated_petfinder_dataset,
-    load_petfinder_csv_if_available,
+    load_competition_datasets,
 )
 from .fast_ml import (
     BaggedTreeForest,
@@ -323,10 +321,10 @@ def _build_featured_shelter_catalog(
             "Health": 1,
             "Quantity": 1,
             "Fee": 30,
-            "State": 41367,
+            "State": 41342,
             "StateName": "Sarawak",
             "ShelterName": "Kuching Animal Welfare Society",
-            "RescuerID": "SHL_41367_0021",
+            "RescuerID": "SHL_41342_0021",
             "IsShelter": 1,
             "PhotoAmt": 3,
             "VideoAmt": 0,
@@ -545,26 +543,18 @@ def _export_client_js_bundle(bundle: Dict[str, Any], out_path: Path) -> None:
     out_path.write_text(js_code, encoding="utf-8")
 
 
-def run_full_pipeline(n_pets: int = 3000, seed: int = 20261215) -> Dict[str, Any]:
+def run_full_pipeline(n_pets: int = 3972, seed: int = 20261215) -> Dict[str, Any]:
     """Execute complete 5-Fold GroupKFold training, baselines, ablations, OPE, stress tests, and export."""
     t_total = time.perf_counter()
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     BENCH_DIR.mkdir(parents=True, exist_ok=True)
 
-    # 1. Discover official Kaggle data if running on Kaggle; otherwise use calibrated PetFinder.my benchmark
-    kaggle_files = discover_kaggle_input_files()
-    loaded_official = None
-    for csv_p in kaggle_files["csv"]:
-        loaded_official = load_petfinder_csv_if_available(csv_p)
-        if loaded_official:
-            break
-
-    pets, sessions_full, abuse_events = generate_calibrated_petfinder_dataset(n_pets=n_pets, n_rescuers=180, seed=seed)
-    sessions = sessions_full[:10000]
-    data_mode = "kaggle_official_csv_plus_fundraising_calibration" if loaded_official else "calibrated_petfinder_my_benchmark"
-    if loaded_official:
-        pets = loaded_official[:n_pets]
+    # 1. Load official PetFinder.my starter dataset (Kaggle /kaggle/input OR extracted 3,972 real profiles + 1,732 real JPEGs)
+    pets, sessions, abuse_events, data_meta = load_competition_datasets(
+        max_pets=n_pets, n_sessions=10000, n_abuse_events=3000, seed=seed
+    )
+    data_mode = data_meta["data_mode"]
 
     groups = [p["RescuerID"] for p in pets]
     y_longstay = [int(p["LongStay"]) for p in pets]
@@ -572,7 +562,12 @@ def run_full_pipeline(n_pets: int = 3000, seed: int = 20261215) -> Dict[str, Any
     y_paw = [float(p["Pawpularity"]) for p in pets]
     folds = group_kfold_indices(groups, n_splits=5, seed=seed)
 
-    print(f"[1/6] Dataset ready ({data_mode}): {len(pets)} pets across {len(set(groups))} unique RescuerIDs, {len(sessions)} donor sessions, {len(abuse_events)} security events.", flush=True)
+    print(
+        f"[1/6] Official dataset ready ({data_mode}): {len(pets)} real PetFinder.my profiles across "
+        f"{len(set(groups))} unique RescuerIDs ({data_meta['n_matched_real_jpeg_cv']} matched real JPEGs), "
+        f"{len(sessions)} donor sessions, {len(abuse_events)} security events.",
+        flush=True,
+    )
 
     # =========================================================================
     # TASK 1: ADOPTION STALL & CARE URGENCY (5-Fold GroupKFold on RescuerID)
@@ -1295,8 +1290,11 @@ def run_full_pipeline(n_pets: int = 3000, seed: int = 20261215) -> Dict[str, Any
             "competition": "PetFinder.my - AI Fur Good",
             "generated_at_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
             "data_mode": data_mode,
+            "source_csv": data_meta["source_csv"],
             "n_pets": len(pets),
             "n_unique_rescuers": len(set(groups)),
+            "n_matched_real_jpeg_cv": data_meta["n_matched_real_jpeg_cv"],
+            "real_jpeg_blur_rate_pct": round(sum(1 for p in pets if p.get("has_real_jpeg_cv") and p["Blur"] == 1) / max(1, data_meta["n_matched_real_jpeg_cv"]) * 100.0, 1),
             "n_sessions": len(sessions),
             "n_abuse_events": len(abuse_events),
             "cv_strategy": "5-Fold GroupKFold on RescuerID (zero leakage)",

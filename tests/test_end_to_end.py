@@ -223,6 +223,39 @@ class TestPawPulseEndToEnd(unittest.TestCase):
             self.assertGreaterEqual(ours["expected_rm_per_1k_users"], other["expected_rm_per_1k_users"])
             self.assertGreaterEqual(ours["composite_rubric_index"], other["composite_rubric_index"])
 
+    def test_08_bilingual_adoption_builder_and_referral_bonus(self) -> None:
+        code, body = _http_json(
+            "POST",
+            "/api/builder/adoption-page",
+            {"Name": "Kopi", "Type": 1, "Age": 84, "State": 41342, "Health": 2, "PhotoAmt": 2, "Pawpularity": 55},
+        )
+        self.assertEqual(code, 200)
+        kit = body["adoption_page_kit"]
+        self.assertEqual(kit["llm_api_cost_usd"], 0.0)
+        self.assertIn("Sarawak", kit["english_adoption_bio"])
+        self.assertIn("Sarawak", kit["malay_adoption_bio"])
+
+        code_r, ref_body = _http_json(
+            "POST",
+            "/api/donate/simulate",
+            {
+                "pet_id": "PF-MY-001",
+                "pet_name": "Kopi",
+                "shelter_name": "SPCA Selangor Partner Rescue",
+                "donor_name": "Referred Friend",
+                "amount_rm": 15.0,
+                "csr_match_eligible": True,
+                "referral_code": "FUR-DEMO01",
+                "dwell_ms": 19000,
+                "unverified_match_attempts": 0,
+                "ua_headless_score": 0.03,
+            },
+        )
+        self.assertEqual(code_r, 200)
+        self.assertEqual(ref_body["referral_bonus_rm"], 10.0)
+        self.assertEqual(ref_body["csr_match_rm"], 25.0)
+        self.assertEqual(ref_body["total_impact_rm"], 40.0)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -92,7 +92,7 @@ def main() -> None:
             page.screenshot(path=str(OUT_DIR / "app_03_photo_studio_twins.png"), full_page=False)
             print("Captured app_03_photo_studio_twins.png")
 
-            # 4. New Shelter Listing Urgency Estimator (Fresh tabular input!)
+            # 4. New Shelter Listing Urgency Estimator & Zero-LLM Bilingual Adoption Page Builder
             page.click("#tab-estimator")
             page.wait_for_selector("#panel-estimator.active")
             page.click("#btn-run-estimator")
@@ -101,6 +101,19 @@ def main() -> None:
             scroll_panel("#panel-estimator")
             page.screenshot(path=str(OUT_DIR / "app_04_listing_estimator.png"), full_page=False)
             print("Captured app_04_listing_estimator.png")
+            page.evaluate("""() => {
+              const h4 = Array.from(document.querySelectorAll('#estimator-results-body h4'))
+                .find(e => e.textContent.includes('Bilingual Adoption Page Builder'));
+              if (h4) {
+                const top = h4.getBoundingClientRect().top + window.scrollY - 130;
+                window.scrollTo(0, Math.max(0, top));
+              } else {
+                window.scrollBy(0, 780);
+              }
+            }""")
+            page.wait_for_timeout(250)
+            page.screenshot(path=str(OUT_DIR / "app_04b_adoption_page_builder.png"), full_page=False)
+            print("Captured app_04b_adoption_page_builder.png")
 
             # 5. Drop-In 2-Line PetFinder.my Client-Side Edge Widget
             page.click("#tab-widget")

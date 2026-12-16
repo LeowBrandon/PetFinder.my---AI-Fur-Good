@@ -110,6 +110,7 @@ class DonationSimulateInput(BaseModel):
     payment_method: str = Field(default="DuitNow QR (Simulated)")
     care_pack_label: str = Field(default="Nutritious 5-Day Food & Deworm Pack")
     csr_match_eligible: bool = Field(default=True)
+    referral_code: Optional[str] = Field(default=None, max_length=24)
     dwell_ms: int = Field(default=14500, ge=50, le=600000)
     unverified_match_attempts: int = Field(default=0, ge=0, le=50)
     ua_headless_score: float = Field(default=0.05, ge=0.0, le=1.0)
@@ -283,9 +284,23 @@ def predict_urgency(payload: PetListingInput, request: Request) -> Dict[str, Any
     if not rl["allowed"]:
         raise HTTPException(status_code=429, detail="Rate limit exceeded to protect shelter hosting costs.")
     eng = get_engine()
-    res = eng.predict_pet_urgency(payload.model_dump())
+    d = payload.model_dump()
+    res = eng.predict_pet_urgency(d)
+    res["adoption_page_kit"] = eng.build_adoption_page_kit(d, urg_pred=res)
     res["rate_limit_rpm"] = rl["req_per_min"]
     return res
+
+
+@app.post("/api/builder/adoption-page")
+def build_adoption_page(payload: PetListingInput, request: Request) -> Dict[str, Any]:
+    rl = rate_limiter.record_and_check(request.client.host if request.client else "local")
+    if not rl["allowed"]:
+        raise HTTPException(status_code=429, detail="Rate limit exceeded.")
+    eng = get_engine()
+    d = payload.model_dump()
+    urg = eng.predict_pet_urgency(d)
+    kit = eng.build_adoption_page_kit(d, urg_pred=urg)
+    return {"urgency": urg, "adoption_page_kit": kit}
 
 
 @app.post("/api/analyze/photo")
@@ -366,15 +381,20 @@ def simulate_donation(payload: DonationSimulateInput, request: Request) -> Dict[
             },
         )
 
-    # Step 2: Simulated DuitNow QR / FPX HMAC-verified payment settlement
+    # Step 2: Simulated DuitNow QR / FPX HMAC-verified payment settlement + Community Referral CSR Bonus
     receipt_id = f"PAW-{time.strftime('%Y%m%d')}-{uuid.uuid4().hex[:6].upper()}"
+    referral_share_code = f"FUR-{uuid.uuid4().hex[:6].upper()}"
     ledger_now = _get_ledger_summary()
     csr_match = 0.0
     if payload.csr_match_eligible and ledger_now["csr_pool_remaining_rm"] > 0:
         csr_match = round(min(payload.amount_rm, 50.0, ledger_now["csr_pool_remaining_rm"]), 2)
-    total_impact = round(payload.amount_rm + csr_match, 2)
+    referral_bonus_rm = 0.0
+    if payload.referral_code and payload.referral_code.strip().upper().startswith("FUR-") and ledger_now["csr_pool_remaining_rm"] > csr_match:
+        referral_bonus_rm = round(min(10.0, ledger_now["csr_pool_remaining_rm"] - csr_match), 2)
+    csr_total = round(csr_match + referral_bonus_rm, 2)
+    total_impact = round(payload.amount_rm + csr_total, 2)
 
-    sig_payload = f"{receipt_id}|{payload.pet_id}|{payload.amount_rm:.2f}|{csr_match:.2f}".encode("utf-8")
+    sig_payload = f"{receipt_id}|{payload.pet_id}|{payload.amount_rm:.2f}|{csr_total:.2f}".encode("utf-8")
     webhook_sig = hmac.new(DEMO_WEBHOOK_SECRET, sig_payload, hashlib.sha256).hexdigest()[:24]
 
     conn = sqlite3.connect(DB_PATH)
@@ -394,7 +414,7 @@ def simulate_donation(payload: DonationSimulateInput, request: Request) -> Dict[
             payload.shelter_name,
             payload.donor_name.strip() or "Kind Supporter",
             round(payload.amount_rm, 2),
-            csr_match,
+            csr_total,
             total_impact,
             payload.payment_method,
             payload.care_pack_label,
@@ -409,13 +429,15 @@ def simulate_donation(payload: DonationSimulateInput, request: Request) -> Dict[
         "verified": True,
         "simulated_payment_notice": "Simulated Malaysian DuitNow QR / FPX gateway hook — no real funds charged.",
         "receipt_id": receipt_id,
+        "referral_share_code": referral_share_code,
+        "referral_bonus_rm": referral_bonus_rm,
         "webhook_hmac_sha256": webhook_sig,
         "pet_id": payload.pet_id,
         "pet_name": payload.pet_name,
         "shelter_name": payload.shelter_name,
         "donor_name": payload.donor_name.strip() or "Kind Supporter",
         "user_amount_rm": round(payload.amount_rm, 2),
-        "csr_match_rm": csr_match,
+        "csr_match_rm": csr_total,
         "total_impact_rm": total_impact,
         "care_pack_label": payload.care_pack_label,
         "payment_method": payload.payment_method,

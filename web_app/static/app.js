@@ -257,6 +257,7 @@
     $("modal-receipt-step").style.display = "block";
     $("receipt-summary").innerHTML = `
       <div class="ml-readout-row"><span>Verified Receipt ID</span><span class="mono">${res.receipt_id}</span></div>
+      <div class="ml-readout-row"><span>Community Share Code (+RM 10 Friend CSR Bonus)</span><span class="mono" style="color:var(--accent-terra);">${res.referral_share_code || "FUR-ACTIVE"}</span></div>
       <div class="ml-readout-row"><span>HMAC-SHA256 Webhook Seal</span><span class="mono">${res.webhook_hmac_sha256}</span></div>
       <div class="ml-readout-row"><span>Total Shelter Impact</span><span class="mono" style="color:var(--brand-pine);">RM ${res.user_amount_rm} + RM ${res.csr_match_rm} CSR = RM ${res.total_impact_rm}</span></div>
       <div class="ml-readout-row"><span>Anti-Abuse Clearance</span><span class="mono">${res.abuse_check.decision} (${res.abuse_check.abuse_risk_pct}% risk)</span></div>
@@ -512,7 +513,7 @@
           .join("")}
       </div>
 
-      <h4 style="margin:0 0 8px; font-size:14px;">Contextual Ask-Tier Expected Fundraising Comparison</h4>
+      <h4 style="margin:14px 0 8px; font-size:14px;">Contextual Ask-Tier Expected Fundraising Comparison</h4>
       <div class="table-wrap">
         <table class="bench-table">
           <thead><tr><th>Digital Tier</th><th>CSR 1:1 Match</th><th>Pred. Conv.</th><th>Expected Raised / Visit</th></tr></thead>
@@ -531,6 +532,26 @@
           </tbody>
         </table>
       </div>
+
+      ${res.adoption_page_kit ? `
+      <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--border-subtle);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <h4 style="margin:0; font-size:14px;">Bilingual Adoption Page Builder (Zero-LLM · $0.00 Compute)</h4>
+          <span class="status-pill allow">Listing Score ${res.adoption_page_kit.completeness_score}/100</span>
+        </div>
+        <div class="ml-readout" style="margin-bottom:10px;">
+          <div style="font-size:11.5px; font-weight:700; color:var(--brand-pine); margin-bottom:3px;">ENGLISH ADOPTION BIO</div>
+          <div style="font-size:12.5px; color:var(--ink-primary); margin-bottom:8px;">${res.adoption_page_kit.english_adoption_bio}</div>
+          <div style="font-size:11.5px; font-weight:700; color:var(--brand-pine); margin-bottom:3px;">BAHASA MELAYU ADOPTION BIO</div>
+          <div style="font-size:12.5px; color:var(--ink-primary);">${res.adoption_page_kit.malay_adoption_bio}</div>
+        </div>
+        <div class="tip-list" style="margin-bottom:0;">
+          ${res.adoption_page_kit.optimization_checklist.slice(0, 2).map((c) => `
+            <div class="tip-item">
+              <div class="tip-item-title"><span>${c.item}</span><span class="tip-gain">${c.impact}</span></div>
+            </div>`).join("")}
+        </div>
+      </div>` : ""}
     `;
   }
 
